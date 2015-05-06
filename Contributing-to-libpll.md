@@ -1,5 +1,3 @@
-# Contributing to `libpll`
-
 We are always glad to receive suggestions and ideas on how to improve or extend `libpll`. We are also grateful for any code you contribute to the project, in case you decide to do so. When contributing code please make absolutely sure you follow the rules in the next couple of sections.
 
 ## Coding style
