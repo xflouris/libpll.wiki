@@ -26,7 +26,7 @@ Also, try to minimize the number of your commits. Avoid unnecessary intermediate
 
 `libpll` is implemented fully in C with the use of Intel intrinsics for vector instructions, and occasionally parts in pure assembler.
 
-If you are the smart-ass who discovered the computer and believes C++ and/or Java would have been better languages to use, then you should definitely **not** be contributing to `libpll` (or any other project).
+If you are the smart-ass who just discovered the computer and believes C++ and/or Java would have been better languages to use, then you should definitely **not** be contributing to `libpll` (or any other project).
 
 ## License
 
