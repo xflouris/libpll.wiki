@@ -10,7 +10,7 @@ In PLL, the empirical parameters are divided in two arrays, containing the subst
 
 `double pll_aa_freqs_MODEL[20];`
 
-where model is one of the following:
+where model is one of the following (in lower case):
 
 1. Dayhoff (Dayhoff et al., 1978)
 1. LG (Le and Gascuel, 2008)
@@ -26,10 +26,13 @@ where model is one of the following:
 1. MtArt (Abascal et al., 2007)
 1. MtZoa (Rota-Stabelli et al., 2009)
 1. PMB
-1. HIVw/HIVb (Nickle et al. 2007)
+1. HIVb (Nickle et al. 2007)
+1. HIVw (Nickle et al. 2007)
 1. JTT-DCMut (Kosiol and Goldman, 2005)
 1. FLU (Dang et al., 2010)
 1. StmtREV (Liu et al., 2014)
+
+## References
 
 * Abascal, F., Posada, D., and Zardoya, R. 2007. MtArt: a new model of amino acid replacement for Arthropoda. Mol Biol Evol 24: 1-5. 
 * Adachi, J., and Hasegawa, M. 1996. Model of amino acid substitution in proteins encoded by mitochondrial DNA. J. Mol. Evol. 42: 459-468. 
