@@ -25,7 +25,7 @@ where model is one of the following (in lower case):
 1. MtMam (Cao et al., 1998)
 1. MtArt (Abascal et al., 2007)
 1. MtZoa (Rota-Stabelli et al., 2009)
-1. PMB
+1. PMB (Veerassamy, Smith and Tillier, 2003)
 1. HIVb (Nickle et al. 2007)
 1. HIVw (Nickle et al. 2007)
 1. JTT-DCMut (Kosiol and Goldman, 2005)
@@ -50,4 +50,5 @@ where model is one of the following (in lower case):
 * Nickle, D.C., Heath, L., Jensen, M.A., Gilbert, P.B., Mullins, J.I., and Kosakovsky Pond, S.L. 2007. HIV-specific probabilistic models of protein evolution. PLoS ONE 2: e503. 
 * Rota-Stabelli, O., Yang, Z., & Telford, M. J. 2009. MtZoa: a general mitochondrial amino acid substitutions model for animal evolutionary studies. Molecular phylogenetics and evolution, 52(1), 268-272.
 * Thorne, J.L., and Goldman, N. 2003. Probabilistic models for the study of protein evolution. In Handbook of Statistical Genetics. (ed. M.B. D.J. Balding, and C. Cannings), pp. 209-226. John Wiley & Sons, Ltd., Chichester, England.
+* Veerassamy, S., Smith, A., & Tillier, E. R. 2003. A transition probability model for amino acid substitutions from blocks. Journal of Computational Biology, 10(6), 997-1010.
 * Whelan, S., & Goldman, N. 2001. A general empirical model of protein evolution derived from multiple protein families using a maximum-likelihood approach. Molecular biology and evolution, 18(5), 691-699.
