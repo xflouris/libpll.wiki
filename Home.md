@@ -6,3 +6,5 @@ Welcome to the `libpll` wiki! You will find here more documentation material reg
 
 ## A Beginner's guide to `libpll`
 * [Setting model parameters](https://github.com/xflouris/libpll/wiki/Setting-model-parameters)
+  * [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps)
+  * [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually)
