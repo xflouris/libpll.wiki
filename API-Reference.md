@@ -1,0 +1,207 @@
+### Partition management
+* [`pll_partition_t * pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition)
+* [`pll_destroy_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_destroy_partition)
+
+### Setting partition parameters
+* [`void pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states)
+* [`int pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_clv)
+* `void pll_set_subst_params()`
+* `void pll_set_frequencies()`
+* `void pll_set_category_rates()`
+* `int pll_update_invariant_sites()`
+* `int pll_update_invariant_sites_proportion()`
+
+### Likelihood computation
+* `void pll_update_prob_matrices()`
+* `void pll_update_partials()`
+* `double pll_compute_root_loglikelihood()`
+* `double pll_compute_edge_loglikelihood()`
+
+### Alignment parsing
+* `pll_fasta_t * pll_fasta_open()`
+* `int pll_fasta_getnext()`
+* `void pll_fasta_close()`
+* `long pll_fasta_getfilesize()`
+* `long pll_fasta_getfilepos()`
+
+### Tree parsing and tree mannipulation
+* `pll_utree_t * pll_parse_newick_utree()`
+* `void pll_destroy_utree()`
+* `void pll_show_ascii_utree()`
+* `char * pll_write_newick_utree()`
+* `char ** pll_query_utree_tipnames()`
+* `void pll_traverse_utree()`
+
+### Auxiliary functions
+* `int pll_compute_gamma_cats()`
+* `int pll_dlist_append()`
+*  `int pll_dlist_prepend()`
+* `int pll_dlist_remove()`
+
+### Data structures
+
+* [`pll_partition_t`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_t)
+* [`pll_operation_t`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_operation_t)
+* [`pll_dlist_t`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_t)
+* [`pll_fasta_t`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_t)
+* [`pll_utree_t`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_t)
+
+***
+
+### List of functions
+
+##### `pll_create_partition()`
+
+```C
+pll_partition_t * pll_create_partition(int tips, 
+                                       int clv_buffers, 
+                                       int states, 
+                                       int sites,
+                                       int rate_matrices, 
+                                       int prob_matrices, 
+                                       int rate_cats, 
+                                       int scale_buffers, 
+                                       int attributes);
+```
+
+Creates a partition with `tips` tip elements (CLVs for sequences), and an additional `clv_buffers` number of CLV vectors which can be used by the user for computing CLVs at inner nodes. The partition is characterized by `states` number of states (e.g. 4 for nucleotide data and 20 for amino-acid data) and will allocate enough space to host an alignment of size `sites`. The number of different substitution matrices that can be used simultaneously is given by `rate_matrices`. Note that this parameter will allocate `rate_matrices` arrays of substitution parameters, frequencies, and eigen-decomposition auxiliary arrays (which are transparent to the user). The number of probability matrices to be created is indicated by `prob_matrices`. This is typically set to the number of branches the tree has (_2n-3_ for unrooted and _2n-2_ for rooted, where _n_ is the number of tips/leaves). `libpll` will automatically create space for `prob_matrices`x`rate_cats`, where `rate_cats` is the number of different rate categories. This space is indexed from _0_ to `prob_matrices`_-1_. Each matrix entry has enough space to accommodate `rate_cats` matrices, which are stored consecutively in memory. Note that `libpll` **will not** allocate space for the different substitution matrices specified by `rate_matrices`. The user must indicate to `libpll` to allocate extra space by multiplying `prob_matrices` with the corresponding factor. Finally, `scale_buffers` declares the number of scaling buffers to be allocated (not yet implemented) and `attributes` states the hardware acceleration options to be used (not yet implemented). The function returns a pointer to the allocated `pll_partition_t` structure.
+
+##### `pll_destroy_partition()`
+
+```C
+int pll_destroy_partition(pll_partition_t * partition);
+```
+
+Deallocates all data associated with the partition pointed by `partition`.
+
+
+##### `void pll_set_tip_states()`
+
+```C
+int pll_set_tip_states(pll_partition_t * partition,
+                       int tip_index,
+                       const unsigned int * map,
+                       const char * sequence);
+```
+
+Set the tip CLV with index `tip_index` of partition instance `partition`, given the sequence `sequence` and the conversion map `map`. For an example see [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps).
+
+##### `void pll_set_tip_clv()`
+
+```C
+void pll_set_tip_clv(pll_partition_t * partition,
+                     int tip_index,
+                     const double * clv);
+```
+
+Set the tip CLV with index `tip_index` of partition instance `partition`, given the already computed CLV `clv`. For an example see [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually).
+
+### Data structures
+
+##### `pll_partition_t`
+
+```C
+typedef struct
+{  
+  int tips;
+  int clv_buffers;
+  int states;
+  int sites;
+  int rate_matrices;
+  int prob_matrices;
+  int rate_cats;
+  int scale_buffers;
+  int attributes;
+  size_t alignment;
+  double ** clv;
+  double ** pmatrix;
+  double * rates;
+  double ** subst_params;
+  double * scale_buffer;
+  double ** frequencies;
+  double * prop_invar;
+  int * invariant;
+  int * eigen_decomp_valid;
+  double ** eigenvecs;
+  double ** inv_eigenvecs;
+  double ** eigenvals;
+} pll_partition_t;
+```
+
+| Argument        | Description |
+|-----------------|-------------|
+| `tips`          |   Number of tip sequences (one CLV per tip will be allocated)       |
+| `clv_buffers`   | Number of extra CLV arrays to allocate (typically for inner nodes) |
+| `states`        | Number of states for the data in this partition will have (typically 4 for nucleotide, 20 for aminoacid) |
+| `sites`         | Number of sites that this partition will hold (length of alignment) |
+| `rate_matrices` | Number of different substitution matrices that can be used simultaneously |
+| `prob_matrices` | Number of probability matrices to create. Each entry will hold `rate_cats`  matrices. Each matrix has size `states` x `states` |
+| `rate_cats`     | Number of rate categories |
+| `scale_buffers` | Number of scale buffers to allocate (not yet implemented) |
+| `attributes`    | Hardware acceleration options (not yet implemented) | 
+| `alignment`     | The address of allocated memory for CLVs/matrices will always be a multiple of `alignment` (`libpll` inner use) |
+| `clv`           | Array of conditional likelihood vectors for tips and inner nodes. The array has exactly `tips + clv_buffers` CLVs. Each CLV has `sites x states x rate_cats` elements of size `double` |
+| `pmatrix`       | Array of exactly `prob_matrices` probability matrix arrays. Each probability matrix array is of size `states x states x rate_cats` elements of size `double` |
+| `rates`         | Array of `rate_matrices` rate arrays. Each rate array is of size `rate_cats` elements of size `double` |
+| `subst_params`  | Array of `rate_matrices` substitution rate arrays. Each substitution rate array holds exactly `(states x states - states) / 2` substitution rates |
+| `scale_buffer`  | Array of scale buffers (not yet implemented) |
+| `frequencies`   | Array of `rate_matrices` arrays of base frequencies. Each array contains exactly `states` elements of size `double` |
+| `prop_invar`    | Array of `rate_matrices` proportions of invariant/invariable sites of size `double` |
+| `invariant`     | Array of size `sites` where _i_-th element indicates whether _i_-th site is invariant. If it is invariant it is set to `-1`. Otherwise, it is set to the index of frequency array that the character of the site is represented by |
+| `eigen_decomp_valid` | indicates whether the eigen decomposition is cached and valid. If it is, then `eigen_decomp_valid` is set to 1, 0 otherwise |
+| `eigenvecs`      | Array of `rate_matrices` linearized arrays of eigen vectors. Entry _i_ contains the eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
+| `inv_eigenvecs`  | Array of `rate_matrices` linearized arrays of inverse eigen vectors. Entry _i_ contains the inverse eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
+|`eigenvals`  | Array of `rate_matrices` arrays of eigen values. Entry _i_ contains the eigenvalues of the _i_-th instantaneous substitution matrix and is of size `states` |
+
+##### `pll_operation_t`
+
+```C
+typedef struct
+{  
+  int parent_clv_index;
+  int child1_clv_index;
+  int child1_matrix_index;
+  int child2_clv_index;
+  int child2_matrix_index;
+} pll_operation_t;
+```
+
+##### `pll_dlist_t`
+
+```C
+typedef struct pll_dlist
+{  
+  struct pll_dlist * next;
+  struct pll_dlist * prev;
+  void * data;
+} pll_dlist_t;
+```
+##### `pll_fasta_t`
+
+```C
+typedef struct
+{  
+  FILE * fp;
+  char line[PLL_LINEALLOC];
+  unsigned int * chrstatus;
+  long no;
+  long filesize;
+  long lineno;
+  long stripped_count;
+  long stripped[256];
+} pll_fasta_t;
+```
+
+##### `pll_utree_t`
+
+```C
+typedef struct tree_noderec
+{  
+  char * label;
+  double length;
+  struct tree_noderec * next;
+  struct tree_noderec * back;
+   
+  void * data;
+} pll_utree_t;
+```
