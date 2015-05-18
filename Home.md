@@ -4,4 +4,5 @@ Welcome to the `libpll` wiki! You will find here more documentation material reg
 
 ## [API Reference](https://github.com/xflouris/libpll/wiki/API-Reference)
 
+## A Beginner's guide to `libpll`
 * [Setting model parameters](https://github.com/xflouris/libpll/wiki/Setting-model-parameters)
