@@ -7,6 +7,7 @@ We describe how to setup model parameters for a partition instance in `libpll`. 
 * Setting substitution rates
 
 ## Setting CLV vectors at tips from sequences and maps
+> _Associated API reference:_ [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states)
 
 The function call for setting a tip's CLVs given the sequence is
 
@@ -68,6 +69,7 @@ The CLV at index 0 is set as shown in the following diagram:
 ![CLV](https://github.com/xflouris/assets/raw/master/libpll/images/clv-example-2.png)
 
 ## Setting CLV vectors manually
+> _Associated API reference:_ [`pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_clv)
 
 The function call for setting a tip's CLVs manually is
 
