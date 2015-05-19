@@ -10,9 +10,14 @@ We describe how to setup model parameters for a partition instance in `libpll`. 
 
 The function call for setting a tip's CLVs given the sequence is
 
-`int pll_set_tip_states(pll_partition_t * partition, int tip_index, const unsigned int * map, const char * sequence);`
+```C
+int pll_set_tip_states(pll_partition_t * partition, 
+                       int tip_index,
+                       const unsigned int * map,
+                       const char * sequence);
+```
 
-The sequence `sequence` is then translated by the provided lookup table `map` which is a 256 element long array of type `unsigned int`, and which maps each ASCII character to a number. This number directly dictates how the CLV for a particular base will be set. `libpll` provides several predefined maps which the user may use, however an arbitrary map may be allocated and passed as a parameter to the function `pll_set_tip_states`.
+The sequence `sequence` is then translated using the provided lookup table `map` which is a 256 element long array of elements of type `unsigned int` and maps each ASCII character to a positive integer number. This number directly dictates how the CLV for a particular base is going to be set. `libpll` provides several predefined maps which the user may use, however an arbitrary map may be allocated and passed as a parameter to the function `pll_set_tip_states`.
 
 To illustrate the usage of the function, let us assume we are dealing with nucleotide data (4 states) and we will use the predefined map `pll_map_nt` to translate the bases of a sequence into CLVs. `pll_map_nt` is defined as the following array:
 
@@ -63,3 +68,13 @@ The CLV at index 0 is set as shown in the following diagram:
 ![CLV](https://github.com/xflouris/assets/raw/master/libpll/images/clv-example-2.png)
 
 ## Setting CLV vectors manually
+
+The function call for setting a tip's CLVs manually is
+
+```C
+void pll_set_tip_clv(pll_partition_t * partition,
+                     int tip_index,
+                     const double * clv);
+```
+
+where `partition` is the pointer to the partition instance, `tip_index` is the CLV index of the tip we want to set and `clv` is an array of `states x sites` elements of type `double`. This array is copied into the CLV such that every `states` elements are copied `rate_cats` times, where `rate_cats` is the number of rate categories specified when creating a partition.
