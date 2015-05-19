@@ -5,6 +5,9 @@ Welcome to the `libpll` wiki! You will find here more documentation material reg
 ## [API Reference](https://github.com/xflouris/libpll/wiki/API-Reference)
 
 ## A Beginner's guide to `libpll`
+* [Managing libpll partition instances](https://github.com/xflouris/libpll/wiki/Managing-libpll-partition-instances)
+  * [Creating a partition instance](https://github.com/xflouris/libpll/wiki/Managing-libpll-partition-instances#creating-a-partition-instance)
+  * [Destroying a partition instance](https://github.com/xflouris/libpll/wiki/Managing-libpll-partition-instances#destroying-a-partition-instance)
 * [Setting model parameters](https://github.com/xflouris/libpll/wiki/Setting-model-parameters)
   * [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps)
   * [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually)
