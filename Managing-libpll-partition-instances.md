@@ -1,8 +1,8 @@
 Here we describe how to create `libpll` partition instances for computing the likelihood of the data given the model parameters. We show how to create partitions and how to deallocate them when they are no longer needed.
 This page covers the following topics:
 
-* Creating a partition instance
-* Destroying a partition instance
+* [Creating a partition instance](https://github.com/xflouris/libpll/wiki/Managing-%60libpll%60-partition-instances#creating-a-partition-instance)
+* [Destroying a partition instance](https://github.com/xflouris/libpll/wiki/Managing-%60libpll%60-partition-instances#destroying-a-partition-instance)
 
 ## Creating a partition instance
 
