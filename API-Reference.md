@@ -6,7 +6,7 @@
 * [`void pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states)
 * [`int pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_clv)
 * `void pll_set_subst_params()`
-* `void pll_set_frequencies()`
+* [`void pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_frequencies)
 * `void pll_set_category_rates()`
 * `int pll_update_invariant_sites()`
 * `int pll_update_invariant_sites_proportion()`
