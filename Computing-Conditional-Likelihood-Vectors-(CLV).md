@@ -1,9 +1,15 @@
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
+# Computing Conditional Likelihood Vectors (CLV)
 
-H~2~O is a liquid. 2^10^ is 1024
+Let's use an example for computing the likelihood of a rooted tree:
 
-(E=mc^2)，$$x_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2b}.$$
+![rooted tree](https://github.com/xflouris/assets/raw/master/libpll/images/rooted.png)
 
-```math #yourmathlabel
-a + b = c
-```
+We assume that lineages evolve independently under the same stochastic process.
+
+For every single site, the likelihood of the tree is the product of the likelihoods of base substitution through each branch in the the tree, times the prior probability of the state at the root node (i.e., the stationary frequency of the state). 
+
+![likelihood complete](https://github.com/xflouris/assets/raw/master/libpll/images/clv-complete.png)
+
+However, in practice we do not know the states at the inner nodes of the tree. Hence the likelihood will be the sum over all possible state assignments in those unknown positions.
+
+![CLV node](https://github.com/xflouris/assets/raw/master/libpll/images/clv_atnode.png)
