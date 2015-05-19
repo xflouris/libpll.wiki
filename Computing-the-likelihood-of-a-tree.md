@@ -1,4 +1,10 @@
-## Computing Conditional Likelihood Vectors (CLV)
+This page contains the following sections
+
+* Computing Conditional Likelihood Vectors (CLV)
+* Computing the likelihood at a rooted tree
+* Computing the likelihood at an unrooted tree
+
+# Computing Conditional Likelihood Vectors (CLV)
 
 Let's use an example for computing the likelihood of a rooted tree:
 
@@ -25,7 +31,14 @@ At the tip nodes, the states are known, and therefore the recursion ends. The CL
 In the example above, the post-order traversal gives us the following order of operations: {0,1,5,2,6,3,4,7,8}. As long as we compute the CLVs in that order, all the terms in the CLV are already available. Since the CLVs at the tips are filled in advance, we apply the CLV formula to the inner nodes in the following order: {5,6,7,8}
 
 
-## Computing the likelihood at a rooted tree
+# Computing the likelihood of a rooted tree
 
+If the tree for which we are computing the likelihood contains a physical root, computing the final likelihood score is quite simple once we have the CLVs of the root node.
 
-## Computing the likelihood at an unrooted tree
+For each site and rate, the likelihood is the dot product of the conditional likelihood vector and the stationary frequencies. The per-site likelihood is the average of the per-rate likelihoods, and the final likelihood of the product of the per-site likelihoods.
+
+Usually this likelihood score is an extremely low value that is not feasible to compute directly. For that reason, we work with the sum of the per-site log likelihoods instead.
+
+## Account for a proportion of invariant sites
+
+# Computing the likelihood of an unrooted tree
