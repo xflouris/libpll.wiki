@@ -61,7 +61,7 @@ Note that the CLVs for each site and each category of a node are stored consecut
 
 As an example let us assume that we have a sequence of length of two `char * sequence = "AM"` and we use the `pll_map_nt` map on the partition instance `partition` (which uses 4 rate categories) in order to CLV with index 0 using the function call:
 
-`pll_set_tip_states(partition, 0, pll_map_nt, sequence);`
+` pll_set_tip_states(partition, 0, pll_map_nt, sequence);`
 
 The CLV at index 0 is set as shown in the following diagram:
 
@@ -78,3 +78,13 @@ void pll_set_tip_clv(pll_partition_t * partition,
 ```
 
 where `partition` is the pointer to the partition instance, `tip_index` is the CLV index of the tip we want to set and `clv` is an array of `states x sites` elements of type `double`. This array is copied into the CLV such that every `states` elements are copied `rate_cats` times, where `rate_cats` is the number of rate categories specified when creating a partition.
+
+## Setting base frequencies
+
+The function call for setting a tip's CLVs manually is
+
+```C
+void pll_set_frequencies(pll_partition_t * partition,
+                         int params_index,
+                         double * frequencies);
+```
