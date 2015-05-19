@@ -83,7 +83,7 @@ where `partition` is the pointer to the partition instance, `tip_index` is the C
 
 ## Setting base frequencies
 
-> _Associated API reference:_ [`pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_frequencies)
+> _Associated API reference:_ [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_frequencies)
 
 The function call for setting the frequencies is
 
