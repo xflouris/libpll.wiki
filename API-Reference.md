@@ -96,6 +96,16 @@ void pll_set_tip_clv(pll_partition_t * partition,
 
 Set the tip CLV with index `tip_index` of partition instance `partition`, given the already computed CLV `clv`. For an example see [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually).
 
+##### `void pll_set_subst_params()`
+
+```C
+void pll_set_subst_params(pll_partition_t * partition,
+                          int params_index,
+                          double * params);
+```
+
+Set the substitution parameters of substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
+
 ##### `void pll_set_frequencies()`
 
 ```C
