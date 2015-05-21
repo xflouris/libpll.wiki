@@ -24,7 +24,7 @@
 * `long pll_fasta_getfilesize()`
 * `long pll_fasta_getfilepos()`
 
-### Tree parsing and tree mannipulation
+### Tree parsing and tree manipulation
 * `pll_utree_t * pll_parse_newick_utree()`
 * `void pll_destroy_utree()`
 * `void pll_show_ascii_utree()`
