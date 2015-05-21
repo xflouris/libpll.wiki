@@ -35,7 +35,7 @@
 ### Auxiliary functions
 * `int pll_compute_gamma_cats()`
 * `int pll_dlist_append()`
-*  `int pll_dlist_prepend()`
+* `int pll_dlist_prepend()`
 * `int pll_dlist_remove()`
 
 ### Data structures
@@ -115,6 +115,16 @@ void pll_set_frequencies(pll_partition_t * partition,
 ```
 
 Sets the base frequencies of the substitution model `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
+
+#### `pll_query_utree_tipnames()`
+
+```C
+char ** pll_query_utree_tipnames(pll_utree_t * tree,
+                                       int tips);
+```
+Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree (MTHQuestion: but presumably is not part of the public API, correct?). 
+
+MTHComment: A segfault will occur if `tips` is smaller than the actual number of tips. Presumably, this should return a `const char **`.
 
 ### Data structures
 
