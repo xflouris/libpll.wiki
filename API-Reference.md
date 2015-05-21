@@ -29,7 +29,7 @@
 * `void pll_destroy_utree()`
 * `void pll_show_ascii_utree()`
 * `char * pll_write_newick_utree()`
-* `char ** pll_query_utree_tipnames()`
+* [`char ** pll_query_utree_tipnames()`](./API-Reference#pll_query_utree_tipnames)
 * `void pll_traverse_utree()`
 
 ### Auxiliary functions
@@ -122,7 +122,7 @@ Sets the base frequencies of the substitution model `params_index`, where `param
 char ** pll_query_utree_tipnames(pll_utree_t * tree,
                                        int tips);
 ```
-Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree (MTHQuestion: but presumably is not part of the public API, correct?). 
+Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t`](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree (MTHQuestion: but presumably is not part of the public API, correct?). 
 
 MTHComment: A segfault will occur if `tips` is smaller than the actual number of tips. Presumably, this should return a `const char **`.
 
