@@ -120,7 +120,7 @@ Sets the base frequencies of the substitution model `params_index`, where `param
 
 ```C
 char ** pll_query_utree_tipnames(pll_utree_t * tree,
-                                       int tips);
+                                 int tips);
 ```
 Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t`](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree (MTHQuestion: but presumably is not part of the public API, correct?). 
 
