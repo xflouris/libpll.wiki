@@ -39,7 +39,7 @@ If the tree for which we are computing the likelihood contains a physical root, 
 
 For each site and rate, the likelihood is the dot product of the conditional likelihood vector and the stationary frequencies. The per-site likelihood is the average of the per-rate likelihoods, and the final likelihood of the product of the per-site likelihoods.
 
-TODO: FORMULA HERE!
+![LK formula](https://github.com/xflouris/assets/raw/master/libpll/images/lk-rooted-formula.png)
 
 Usually this likelihood score is an extremely low value that is not feasible to compute directly. For that reason, we work with the sum of the per-site log likelihoods instead.
 
