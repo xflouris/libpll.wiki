@@ -43,10 +43,6 @@ For each site and rate, the likelihood is the dot product of the conditional lik
 
 Usually this likelihood score is an extremely low value that is not feasible to compute directly. For that reason, we work with the sum of the per-site log likelihoods instead.
 
-## Account for a proportion of invariant sites
-
-TODO: FORMULA HERE!
-
 # Computing the likelihood of an unrooted tree
 
 ![unrooted tree](https://github.com/ddarriba/randomstuff/raw/master/img/clv-unrooted.png)
