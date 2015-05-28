@@ -40,8 +40,16 @@ operations[0].child2_clv_index    = 1;
 operations[0].parent_clv_index    = 5;
 operations[0].child1_matrix_index = 0;
 operations[0].child2_matrix_index = 1;
+
+operations[1].child1_clv_index    = 5;
+operations[1].child2_clv_index    = 2;
+operations[1].parent_clv_index    = 6;
+operations[1].child1_matrix_index = 2;
+operations[1].child2_matrix_index = 3;
+
+...
 ```
-Given that matrix 0 was computed for the branch _l0,5_ and matrix 1 for _l1,5_
+Given that matrix 0 was computed for the branch _l0,5_ and matrix 1 for _l1,5_, and so on.
 
 # Computing the likelihood of a rooted tree
 
