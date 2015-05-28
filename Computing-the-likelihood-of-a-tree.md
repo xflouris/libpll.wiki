@@ -51,6 +51,15 @@ operations[1].child2_matrix_index = 3;
 ```
 Given that matrix 0 was computed for the branch _l0,5_ and matrix 1 for _l1,5_, and so on.
 
+Computing all the CLVs requires as many operations as inner nodes. Hence, 4 in our example.
+Finally, we update the CLVs following the order we have defined using the post-order traversal:
+
+```C
+pll_update_partials(partition, 
+                    operations, 
+                    4);
+```
+
 # Computing the likelihood of a rooted tree
 
 ![lk rooted](https://github.com/ddarriba/randomstuff/raw/master/img/lk-rooted.png)
@@ -62,6 +71,15 @@ For each site and rate, the likelihood is the dot product of the conditional lik
 ![LK formula](https://github.com/xflouris/assets/raw/master/libpll/images/lk-rooted-formula.png)
 
 Usually this likelihood score is an extremely low value that is not feasible to compute directly. For that reason, we work with the sum of the per-site log likelihoods instead.
+
+In pll, once we have computed the CLVs for every node, we simply call the function for computing the rooted tree log likelihood in the root node (number 8). We need to specify also the index of the branch lengths scaler in that node, and the index of the parameters:
+
+```C
+logl = pll_compute_root_loglikelihood(partition,
+                                      8,
+                                      scaler_index,
+                                      parameters_index);
+```
 
 # Computing the likelihood of an unrooted tree
 
