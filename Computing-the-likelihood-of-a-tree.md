@@ -32,6 +32,16 @@ In the example above, the post-order traversal gives us the following order of o
 
 In libpll, we have to create the set of operations according to the post-order traversal:
 
+{0,1,5},{5,2,6},{3,4,7},{6,7,8}, where each triplet contains the following values: {child1_clv, child2_clv, parent_clv}. Also in the operations we need to specify the matrix indices corresponding to the branches connecting the children with the nodes:
+
+```C
+operations[0].child1_clv_index    = 0;
+operations[0].child2_clv_index    = 1;
+operations[0].parent_clv_index    = 5;
+operations[0].child1_matrix_index = 0;
+operations[0].child2_matrix_index = 1;
+```
+Given that matrix 0 was computed for the branch _l0,5_ and matrix 1 for _l1,5_
 
 # Computing the likelihood of a rooted tree
 
