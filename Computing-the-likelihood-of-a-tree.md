@@ -49,11 +49,11 @@ TODO: FORMULA HERE!
 
 # Computing the likelihood of an unrooted tree
 
-TODO: UNROOTED VERSION OF THE TREE ABOVE HERE!
-
-![lk unrooted](https://github.com/ddarriba/randomstuff/raw/master/img/lk-unrooted.png)
+![unrooted tree](https://github.com/ddarriba/randomstuff/raw/master/img/clv-unrooted.png)
 
 If we do not have a physical root node, the likelihood is computed at a branch _b_ instead (e.g., the branch connecting nodes 6 and 7), defined as the _virtual root_. The branch splits the tree into two rooted subtrees, where the root nodes are the edges of _b_. The CLVs must be computed for the two subtrees (rooted at nodes 6 and 7). The order of operations in our example will be {0,1,5,2,6} and {3,4,7} respectively.
+
+![lk unrooted](https://github.com/ddarriba/randomstuff/raw/master/img/lk-unrooted.png)
 
 The likelihood at the _virtual root_ is then computed as:
 
