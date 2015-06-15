@@ -8,7 +8,7 @@
 * [`pll_set_subst_params()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_subst_params)
 * [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_frequencies)
 * [`pll_set_pattern_weights()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_pattern_weights)
-* `void pll_set_category_rates()`
+* [`pll_set_category_rates()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_category_rates)
 * `int pll_update_invariant_sites()`
 * `int pll_update_invariant_sites_proportion()`
 
@@ -124,6 +124,14 @@ void pll_set_pattern_weights(pll_partition_t * partition,
                              const int * pattern_weights);
 ```
 Sets the vector of pattern weights (`pattern_weights`) for `partition`. The function reads and copies the first `partition->sites` elements of `pattern_weights` into `partition->pattern_weights`.
+
+##### `pll_set_category_rates()`
+
+```C
+void pll_set_category_rates(pll_partition_t * partition,
+                            const double * rates);
+```
+Sets the rate categories for the `partition` instance. The function reads and copies the first `partition->rate_cats` elements of `rates` into `partition->rates`.
 
 ##### `pll_utree_query_tipnodes()`
 
