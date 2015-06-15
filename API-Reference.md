@@ -1,6 +1,6 @@
 ### Partition management
-* [`pll_partition_t * pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition)
-* [`pll_destroy_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_destroy_partition)
+* [`pll_partition_t * pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create)
+* [`pll_partition_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_destroy)
 
 ### Setting partition parameters
 * [`void pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states)
@@ -29,7 +29,7 @@
 * `void pll_destroy_utree()`
 * `void pll_show_ascii_utree()`
 * `char * pll_write_newick_utree()`
-* [`char ** pll_query_utree_tipnames()`](./API-Reference#pll_query_utree_tipnames)
+* [`char ** pll_utree_query_tipnodes()`](./API-Reference#pll_utree_query_tipnodes)
 * `void pll_traverse_utree()`
 
 ### Auxiliary functions
@@ -50,10 +50,10 @@
 
 ### List of functions
 
-##### `pll_create_partition()`
+##### `pll_partition_create()`
 
 ```C
-pll_partition_t * pll_create_partition(int tips, 
+pll_partition_t * pll_partition_create(int tips, 
                                        int clv_buffers, 
                                        int states, 
                                        int sites,
@@ -66,10 +66,10 @@ pll_partition_t * pll_create_partition(int tips,
 
 Creates a partition with `tips` tip elements (CLVs for sequences), and an additional `clv_buffers` number of CLV vectors which can be used by the user for computing CLVs at inner nodes. The partition is characterized by `states` number of states (e.g. 4 for nucleotide data and 20 for amino-acid data) and will allocate enough space to host an alignment of size `sites`. The number of different substitution matrices that can be used simultaneously is given by `rate_matrices`. Note that this parameter will allocate `rate_matrices` arrays of substitution parameters, frequencies, and eigen-decomposition auxiliary arrays (which are transparent to the user). The number of probability matrices to be created is indicated by `prob_matrices`. This is typically set to the number of branches the tree has (_2n-3_ for unrooted and _2n-2_ for rooted, where _n_ is the number of tips/leaves). `libpll` will automatically create space for `prob_matrices`x`rate_cats`, where `rate_cats` is the number of different rate categories. This space is indexed from _0_ to `prob_matrices`_-1_. Each matrix entry has enough space to accommodate `rate_cats` matrices, which are stored consecutively in memory. Note that `libpll` **will not** allocate space for the different substitution matrices specified by `rate_matrices`. The user must indicate to `libpll` to allocate extra space by multiplying `prob_matrices` with the corresponding factor. Finally, `scale_buffers` declares the number of scaling buffers to be allocated (not yet implemented) and `attributes` states the hardware acceleration options to be used (not yet implemented). The function returns a pointer to the allocated `pll_partition_t` structure.
 
-##### `pll_destroy_partition()`
+##### `pll_partition_destroy()`
 
 ```C
-int pll_destroy_partition(pll_partition_t * partition);
+void pll_partition_destroy(pll_partition_t * partition);
 ```
 
 Deallocates all data associated with the partition pointed by `partition`.
@@ -104,7 +104,7 @@ void pll_set_subst_params(pll_partition_t * partition,
                           double * params);
 ```
 
-Set the substitution parameters of substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
+Set the substitution parameters of substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
 
 ##### `void pll_set_frequencies()`
 
@@ -114,17 +114,15 @@ void pll_set_frequencies(pll_partition_t * partition,
                          double * frequencies);
 ```
 
-Sets the base frequencies of the substitution model `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
+Sets the base frequencies of the substitution model `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
 
-#### `pll_query_utree_tipnames()`
+#### `pll_utree_query_tipnodes()`
 
 ```C
-char ** pll_query_utree_tipnames(pll_utree_t * tree,
-                                 int tips);
+int pll_query_utree_tipnodes(pll_utree_t * root,
+                             pll_utree_t ** node_list);
 ```
-Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t`](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree (MTHQuestion: but presumably is not part of the public API, correct?). 
-
-MTHComment: A segfault will occur if `tips` is smaller than the actual number of tips. Presumably, this should return a `const char **`.
+Allocates and returns an array `tips` elements long of aliases to the tip labels in the [`pll_utree_t`](./API-Reference#pll_utree_t) structs of the `tree`. The caller must free this array. The order of labels comes from a traversal of the tree
 
 ### Data structures
 
