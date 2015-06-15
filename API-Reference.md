@@ -1,9 +1,9 @@
 ### Partition management
-* [`pll_partition_t * pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create)
+* [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create)
 * [`pll_partition_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_destroy)
 
 ### Setting partition parameters
-* [`void pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states)
+* [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_tip_states)
 * [`int pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_clv)
 * [`void pll_set_subst_params()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_subst_params)
 * [`void pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_frequencies)
@@ -75,7 +75,7 @@ void pll_partition_destroy(pll_partition_t * partition);
 Deallocates all data associated with the partition pointed by `partition`.
 
 
-##### `void pll_set_tip_states()`
+##### `pll_set_tip_states()`
 
 ```C
 int pll_set_tip_states(pll_partition_t * partition,
