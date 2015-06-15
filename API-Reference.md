@@ -13,7 +13,7 @@
 * `int pll_update_invariant_sites_proportion()`
 
 ### Likelihood computation
-* `void pll_update_prob_matrices()`
+* [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
 * `void pll_update_partials()`
 * `double pll_compute_root_loglikelihood()`
 * `double pll_compute_edge_loglikelihood()`
@@ -132,6 +132,18 @@ void pll_set_category_rates(pll_partition_t * partition,
                             const double * rates);
 ```
 Sets the rate categories for the `partition` instance. The function reads and copies the first `partition->rate_cats` elements of `rates` into `partition->rates`.
+
+##### `pll_update_prob_matrices()`
+
+```C
+void pll_update_prob_matrices(pll_partition_t * partition,
+                              int params_index,
+                              int * matrix_indices,
+                              double * branch_lengths,
+                              int count);
+```
+
+Computes a list of `count` transition probability matrices. Array `matrix_indices` indicates the indices of the transition probability matrices to be computed, and `branch_lengths` the respective branch lengths. Therefore, the matrix with index `matrix_indices[i]` is computed using branch length `branch_length[i]` and is stored in `partition->pmatrix[matrix_indices[i]]`. Note that all `partition->rate_cats` matrices are computed for each of the `count` matrices, and are stored consecutively in memory.
 
 ##### `pll_utree_query_tipnodes()`
 
