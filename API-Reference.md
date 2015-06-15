@@ -125,7 +125,7 @@ void pll_set_pattern_weights(pll_partition_t * partition,
 ```
 Sets the vector of pattern weights (`pattern_weights`) for `partition`. The function reads and copies the first `partition->sites` elements of `pattern_weights` into `partition->pattern_weights`.
 
-#### `pll_utree_query_tipnodes()`
+##### `pll_utree_query_tipnodes()`
 
 ```C
 int pll_query_utree_tipnodes(pll_utree_t * root,
