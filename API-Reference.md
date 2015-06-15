@@ -9,35 +9,50 @@
 * [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_frequencies)
 * [`pll_set_pattern_weights()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_pattern_weights)
 * [`pll_set_category_rates()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_category_rates)
-* `int pll_update_invariant_sites()`
-* `int pll_update_invariant_sites_proportion()`
+* `pll_update_invariant_sites()`
+* `pll_update_invariant_sites_proportion()`
 
 ### Likelihood computation
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
-* `void pll_update_partials()`
-* `double pll_compute_root_loglikelihood()`
-* `double pll_compute_edge_loglikelihood()`
+* `pll_update_partials()`
+* `pll_compute_root_loglikelihood()`
+* `pll_compute_edge_loglikelihood()`
 
 ### Alignment parsing
-* `pll_fasta_t * pll_fasta_open()`
-* `int pll_fasta_getnext()`
-* `void pll_fasta_close()`
-* `long pll_fasta_getfilesize()`
-* `long pll_fasta_getfilepos()`
+* `pll_fasta_open()`
+* `pll_fasta_getnext()`
+* `pll_fasta_close()`
+* `pll_fasta_rewind()`
+* `pll_fasta_getfilesize()`
+* `pll_fasta_getfilepos()`
 
-### Tree parsing and tree manipulation
-* `pll_utree_t * pll_parse_newick_utree()`
-* `void pll_destroy_utree()`
-* `void pll_show_ascii_utree()`
-* `char * pll_write_newick_utree()`
-* [`char ** pll_utree_query_tipnodes()`](./API-Reference#pll_utree_query_tipnodes)
-* `void pll_traverse_utree()`
+### Unrooted tree parsing and manipulation
+* `pll_utree_parse_newick()`
+* `pll_utree_destroy()`
+* `pll_utree_show_ascii()`
+* `pll_utree_export_newick()`
+* `pll_utree_traverse()`
+* `pll_utree_query_tipnodes()`
+* `pll_utree_query_innernodes()`
+* `pll_utree_create_operations()`
+
+### Rooted tree parsing and manipulation
+* `pll_rtree_parse_newick()`
+* `pll_rtree_destroy()`
+* `pll_rtree_show_ascii()`
+* `pll_rtree_export_newick()`
+* `pll_rtree_traverse()`
+* `pll_rtree_query_tipnodes()`
+* `pll_rtree_query_innernodes()`
+* `pll_rtree_create_operations()`
 
 ### Auxiliary functions
-* `int pll_compute_gamma_cats()`
-* `int pll_dlist_append()`
-* `int pll_dlist_prepend()`
-* `int pll_dlist_remove()`
+* `pll_compute_gamma_cats()`
+* `pll_show_pmatrix()`
+* `pll_show_clv()`
+* `pll_dlist_append()`
+* `pll_dlist_prepend()`
+* `pll_dlist_remove()`
 
 ### Data structures
 
