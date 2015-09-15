@@ -73,6 +73,7 @@ pll_partition_t * pll_partition_create(int tips,
                                        int clv_buffers, 
                                        int states, 
                                        int sites,
+                                       int mixture_matrices,
                                        int rate_matrices, 
                                        int prob_matrices, 
                                        int rate_cats, 
@@ -80,7 +81,10 @@ pll_partition_t * pll_partition_create(int tips,
                                        int attributes);
 ```
 
-Creates a partition with `tips` tip elements (CLVs for sequences), and an additional `clv_buffers` number of CLV vectors which can be used by the user for computing CLVs at inner nodes. The partition is characterized by `states` number of states (e.g. 4 for nucleotide data and 20 for amino-acid data) and will allocate enough space to host an alignment of size `sites`. The number of different substitution matrices that can be used simultaneously is given by `rate_matrices`. Note that this parameter will allocate `rate_matrices` arrays of substitution parameters, frequencies, and eigen-decomposition auxiliary arrays (which are transparent to the user). The number of probability matrices to be created is indicated by `prob_matrices`. This is typically set to the number of branches the tree has (_2n-3_ for unrooted and _2n-2_ for rooted, where _n_ is the number of tips/leaves). `libpll` will automatically create space for `prob_matrices`x`rate_cats`, where `rate_cats` is the number of different rate categories. This space is indexed from _0_ to `prob_matrices`_-1_. Each matrix entry has enough space to accommodate `rate_cats` matrices, which are stored consecutively in memory. Note that `libpll` **will not** allocate space for the different substitution matrices specified by `rate_matrices`. The user must indicate to `libpll` to allocate extra space by multiplying `prob_matrices` with the corresponding factor. Finally, `scale_buffers` declares the number of scaling buffers to be allocated (not yet implemented) and `attributes` states the hardware acceleration options to be used (not yet implemented). The function returns a pointer to the allocated `pll_partition_t` structure.
+Creates a partition with `tips` tip elements (CLVs for sequences), and an additional `clv_buffers` number of CLV vectors which can be used by the user for computing CLVs at inner nodes. The partition is characterized by `states` number of states (e.g. 4 for nucleotide data and 20 for amino-acid data) and will allocate enough space to host an alignment of size `sites`. The number of different models that are applied to each single branch is given by `mixture_matrices`. The number of different substitution matrices that can be used simultaneously is given by `rate_matrices`. Note that this parameter will allocate `rate_matrices` arrays of substitution parameters, frequencies, and eigen-decomposition auxiliary arrays (which are transparent to the user). The number of probability matrices to be created is indicated by `prob_matrices`. This is typically set to the number of branches the tree has (_2n-3_ for unrooted and _2n-2_ for rooted, where _n_ is the number of tips/leaves). `libpll` will automatically create space for `prob_matrices`x`rate_cats`, where `rate_cats` is the number of different rate categories. This space is indexed from _0_ to `prob_matrices`_-1_. Each matrix entry has enough space to accommodate `rate_cats` matrices, which are stored consecutively in memory. Note that `libpll` **will not** allocate space for the different substitution matrices specified by `rate_matrices`. The user must indicate to `libpll` to allocate extra space by multiplying `prob_matrices` with the corresponding factor. Finally, `scale_buffers` declares the number of scaling buffers to be allocated (not yet implemented) and `attributes` states the hardware acceleration options to be used (not yet implemented). The function returns a pointer to the allocated `pll_partition_t` structure.
+
+`rate_matrices` apply for addressing heterotachy, where the set of P matrices of different branches can be computed using different Q matrices (i.e., different models).
+`mixture_matrices` are the Q models used for constructing one single set of P matrices. For example, LG4M and LG4X models. Each of the Q matrices applies to the corresponding rate category (matrices linked to categories).
 
 ##### `pll_partition_destroy()`
 
@@ -117,20 +121,22 @@ Set the tip CLV with index `tip_index` of partition instance `partition`, given 
 ```C
 void pll_set_subst_params(pll_partition_t * partition,
                           int params_index,
+                          int mixture_index,
                           double * params);
 ```
 
-Set the substitution parameters of substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
+Set the substitution parameters of substitution model with index `mixture_index` within the model  `params_index`, where `mixture_index` ranges from _0_ to `mixture_matrices`, and `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
 
 ##### `pll_set_frequencies()`
 
 ```C
 void pll_set_frequencies(pll_partition_t * partition,
                          int params_index,
+                         int mixture_index,
                          double * frequencies);
 ```
 
-Sets the base frequencies of the substitution model `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
+Sets the base frequencies of the substitution model `mixture_index` within the model `params_index`, where `mixture_index` ranges from _0_ to `mixture_matrices`, and `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
 
 ##### `pll_set_pattern_weights()`
 
