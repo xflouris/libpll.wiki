@@ -91,4 +91,4 @@ If we do not have a physical root node, the likelihood is computed at a branch _
 
 The likelihood at the _virtual root_ is then computed as:
 
-TODO: FORMULA HERE!
+![unrooted tree LK](https://github.com/xflouris/assets/raw/master/libpll/images/lk-unrooted-formula.png)
