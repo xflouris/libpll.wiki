@@ -81,20 +81,20 @@ void pll_set_tip_clv(pll_partition_t * partition,
 
 where `partition` is the pointer to the partition instance, `tip_index` is the CLV index of the tip we want to set and `clv` is an array of `states x sites` elements of type `double`. This array is copied into the CLV such that every `states` elements are copied `rate_cats` times, where `rate_cats` is the number of rate categories specified when creating a partition.
 
-For DNA data, the CLV represents the states in alphabetical order: (`A`,`C`,`G`,`T/U`). Amino acid data is represented also in alphabetical order according to the full amino acid name:
+For DNA data, the CLV represents the states in alphabetical order: (`A`,`C`,`G`,`T/U`). Amino acid data is represented also in alphabetical order according to the full amino acid name (**not** the 1-letter symbol): (`A`,`R`,`N`,`D`,`C`,`E`,`Q`,`G`,`H`,`I`,`L`,`K`,`M`,`F`,`P`,`S`,`T`,`W`,`Y`,`V`)
 
 | Name           | 3-letter | 1-letter | Name           | 3-letter | 1-letter |
 | -------------- | -------- | -------- | -------------- | -------- | -------- |
-| Alanine        | Ala | A | Leucine        | Leu | L | 
-| Arginine       | Arg | R | Lysine         | Lys | K | 
-| Asparagine     | Asn | N | Methionine     | Met | M | 
-| Aspartic Acid  | Asp | D | Phenylalanine  | Phe | F | 
-| Cysteine       | Cys | C | Proline        | Pro | P | 
-| Glutamic Acid  | Glu | E | Serine         | Ser | S | 
-| Glutamine      | Cln | Q | Threonine      | Thr | T |  
-| Glycine        | Gly | G | Tryptophan     | Trp | W | 
-| Histidine      | His | H | Tyrosine       | Tyr | Y |
-| Isoleucine     | Ile | I | Valine         | Val | V | 
+| Alanine        | Ala      | A        | Leucine        | Leu      | L        | 
+| Arginine       | Arg      | R        | Lysine         | Lys      | K        | 
+| Asparagine     | Asn      | N        | Methionine     | Met      | M        | 
+| Aspartic Acid  | Asp      | D        | Phenylalanine  | Phe      | F        | 
+| Cysteine       | Cys      | C        | Proline        | Pro      | P        | 
+| Glutamic Acid  | Glu      | E        | Serine         | Ser      | S        | 
+| Glutamine      | Cln      | Q        | Threonine      | Thr      | T        | 
+| Glycine        | Gly      | G        | Tryptophan     | Trp      | W        | 
+| Histidine      | His      | H        | Tyrosine       | Tyr      | Y        |
+| Isoleucine     | Ile      | I        | Valine         | Val      | V        | 
 
 ## Setting base frequencies
 
