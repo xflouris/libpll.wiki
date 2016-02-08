@@ -81,6 +81,29 @@ void pll_set_tip_clv(pll_partition_t * partition,
 
 where `partition` is the pointer to the partition instance, `tip_index` is the CLV index of the tip we want to set and `clv` is an array of `states x sites` elements of type `double`. This array is copied into the CLV such that every `states` elements are copied `rate_cats` times, where `rate_cats` is the number of rate categories specified when creating a partition.
 
+For DNA data, the CLV represents the states in alphabetical order: (`A`,`C`,`G`,`T/U`). Amino acid data is represented also in alphabetical order according to the full amino acid name:
+
+| Alanine        | Ala | A | 
+| Arginine       | Arg | R | 
+| Asparagine     | Asn | N | 
+| Aspartic Acid  | Asp | D | 
+| Cysteine       | Cys | C | 
+| Glutamic Acid  | Glu | E | 
+| Glutamine      | Cln | Q | 
+| Glycine        | Gly | G | 
+| Histidine      | His | H | 
+| Isoleucine     | Ile | I | 
+| Leucine        | Leu | L | 
+| Lysine         | Lys | K | 
+| Methionine     | Met | M | 
+| Phenylalanine  | Phe | F | 
+| Proline        | Pro | P | 
+| Serine         | Ser | S | 
+| Threonine      | Thr | T | 
+| Tryptophan     | Trp | W | 
+| Tyrosine       | Tyr | Y | 
+| Valine         | Val | V | 
+
 ## Setting base frequencies
 
 > _Associated API reference:_ [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_frequencies)
