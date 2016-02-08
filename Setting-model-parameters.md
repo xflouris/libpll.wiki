@@ -83,26 +83,18 @@ where `partition` is the pointer to the partition instance, `tip_index` is the C
 
 For DNA data, the CLV represents the states in alphabetical order: (`A`,`C`,`G`,`T/U`). Amino acid data is represented also in alphabetical order according to the full amino acid name:
 
-| Alanine        | Ala | A | 
-| Arginine       | Arg | R | 
-| Asparagine     | Asn | N | 
-| Aspartic Acid  | Asp | D | 
-| Cysteine       | Cys | C | 
-| Glutamic Acid  | Glu | E | 
-| Glutamine      | Cln | Q | 
-| Glycine        | Gly | G | 
-| Histidine      | His | H | 
-| Isoleucine     | Ile | I | 
-| Leucine        | Leu | L | 
-| Lysine         | Lys | K | 
-| Methionine     | Met | M | 
-| Phenylalanine  | Phe | F | 
-| Proline        | Pro | P | 
-| Serine         | Ser | S | 
-| Threonine      | Thr | T | 
-| Tryptophan     | Trp | W | 
-| Tyrosine       | Tyr | Y | 
-| Valine         | Val | V | 
+| Name           | 3-letter | 1-letter | Name           | 3-letter | 1-letter |
+| -------------- | -------- | -------- | -------------- | -------- | -------- |
+| Alanine        | Ala | A | Leucine        | Leu | L | 
+| Arginine       | Arg | R | Lysine         | Lys | K | 
+| Asparagine     | Asn | N | Methionine     | Met | M | 
+| Aspartic Acid  | Asp | D | Phenylalanine  | Phe | F | 
+| Cysteine       | Cys | C | Proline        | Pro | P | 
+| Glutamic Acid  | Glu | E | Serine         | Ser | S | 
+| Glutamine      | Cln | Q | Threonine      | Thr | T |  
+| Glycine        | Gly | G | Tryptophan     | Trp | W | 
+| Histidine      | His | H | Tyrosine       | Tyr | Y |
+| Isoleucine     | Ile | I | Valine         | Val | V | 
 
 ## Setting base frequencies
 
