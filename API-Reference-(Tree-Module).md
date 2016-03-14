@@ -1,5 +1,6 @@
 ### Tree rearrangements
 * [`pll_utree_SPR()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_SPR)
+* [`pll_utree_TBR()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_TBR)
 
 
 ### Data structures
