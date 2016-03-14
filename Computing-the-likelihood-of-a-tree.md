@@ -72,7 +72,7 @@ For each site and rate, the likelihood is the dot product of the conditional lik
 
 Usually this likelihood score is an extremely low value that is not feasible to compute directly. For that reason, we work with the sum of the per-site log likelihoods instead.
 
-In pll, once we have computed the CLVs for every node, we simply call the function for computing the rooted tree log likelihood in the root node (number 8). We need to specify also the index of the branch lengths scaler in that node, and the index of the parameters:
+In pll, once we have computed the CLVs for every node, we simply call the function for computing the rooted tree log likelihood in the root node (number 8). We need to specify also the index of the likelihood scaler in that node, and the index of the parameters:
 
 ```C
 logl = pll_compute_root_loglikelihood(partition,
