@@ -5,6 +5,7 @@
 
 ### Additional utilities
 * [`pll_utree_traverse_apply()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
+* [`pll_utree_compute_lk()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_compute_lk)
 
 ### Data structures
 
@@ -87,10 +88,10 @@ Applies a NNI move (nearest neighbor interchange) to the tree by interchanging t
 ##### `pll_utree_traverse_apply`
 
 ```C
-PLL_EXPORT int pll_utree_traverse_apply(pll_utree_t * root,
-                                        int (*cb_pre_trav)(pll_utree_t *, void *),
-                                        int (*cb_post_trav)(pll_utree_t *, void *),
-                                        void *data);
+int pll_utree_traverse_apply(pll_utree_t * root,
+                             int (*cb_pre_trav)(pll_utree_t *, void *),
+                             int (*cb_post_trav)(pll_utree_t *, void *),
+                             void *data);
 ```
 
 Apply callback function by traversing the tree in pre- and post-order. Both callback functions are applied together while traversing the tree. `cb_pre_trav` will be applied in pre-order, and `cb_post_trav` in post-order.
@@ -113,3 +114,16 @@ The post-order callback function, `cb_post_trav` is called the **last** time eac
 If both functions are defined, the calls are still executed in the described order, so they will be called interleaved: {pre(9), pre(5), post(5), pre(6), post(6), post(9), pre(10), pre(7), pre(1), post(1), pre(2), post(2), post(7), pre(8), pre(3), post(3), pre(4), post(4), post(8), post(10)}
 
 ![utree traverse apply 3](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal5.png)
+
+##### `pll_utree_compute_lk`
+
+```C
+double pll_utree_compute_lk(pll_partition_t * partition,
+                            pll_utree_t * tree,
+                            unsigned int params_index,
+                            unsigned int freqs_index,
+                            int update_pmatrices,
+                            int update_partials);
+```
+
+Computes the likelihood directly from a tree structure, rooted at `tree` without the need to build a traversal descriptor. The last 2 arguments, `update_pmatrices` and `update_partials` are flags that determine whether the p-matrices or conditional likelihood vectors should be recomputed.
