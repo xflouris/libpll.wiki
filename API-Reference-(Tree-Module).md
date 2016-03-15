@@ -94,6 +94,7 @@ PLL_EXPORT int pll_utree_traverse_apply(pll_utree_t * root,
 ```
 
 Apply callback function by traversing the tree in pre- and post-order. Both callback functions are applied together while traversing the tree. `cb_pre_trav` will be applied in pre-order, and `cb_post_trav` in post-order.
+The callback functions contain two parameters. The first one, `pll_utree_t *` is the node where the function was called. The second one is the `data` void pointer, containing whatever information is required by the functions.
 
 ![utree traverse apply 1](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal1.png)
 
