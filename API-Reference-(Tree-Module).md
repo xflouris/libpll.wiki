@@ -3,7 +3,8 @@
 * [`pll_utree_SPR()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_SPR)
 * [`pll_utree_NNI()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_NNI)
 
-
+### Additional utilities
+* [`pll_utree_traverse_apply()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
 
 ### Data structures
 
@@ -82,3 +83,12 @@ Applies a NNI move (nearest neighbor interchange) to the tree by interchanging t
 2 Rollback information.
 
 ![NNI move rollback](https://github.com/xflouris/assets/raw/master/libpll/images/moves/pll_utree_nni3.png)
+
+##### `pll_utree_traverse_apply()`
+
+```C
+PLL_EXPORT int pll_utree_traverse_apply(pll_utree_t * root,
+                                        int (*cb_pre_trav)(pll_utree_t *, void *),
+                                        int (*cb_post_trav)(pll_utree_t *, void *),
+                                        void *data);
+```
