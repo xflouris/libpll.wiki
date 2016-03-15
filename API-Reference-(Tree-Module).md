@@ -5,6 +5,8 @@
 
 ### Additional utilities
 * [`pll_utree_traverse_apply()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_traverse_apply)
+* [`pll_utree_is_tip()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_is_tip)
+* [`pll_utree_set_length()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_set_length)
 * [`pll_utree_compute_lk()`](https://github.com/xflouris/libpll/wiki/API-Reference-(Tree-Module)#pll_utree_compute_lk)
 
 ### Data structures
@@ -114,6 +116,22 @@ The post-order callback function, `cb_post_trav` is called the **last** time eac
 If both functions are defined, the calls are still executed in the described order, so they will be called interleaved: {pre(9), pre(5), post(5), pre(6), post(6), post(9), pre(10), pre(7), pre(1), post(1), pre(2), post(2), post(7), pre(8), pre(3), post(3), pre(4), post(4), post(8), post(10)}
 
 ![utree traverse apply 3](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal5.png)
+
+##### `pll_utree_is_tip`
+
+```C
+inline int pll_utree_is_tip(pll_utree_t * node);
+```
+
+Returns true if `node` is a tip.
+
+##### `pll_utree_set_length`
+
+```C
+inline void pll_utree_set_length(pll_utree_t * edge,
+                                 double length);
+```
+Sets the length of the `edge` node.
 
 ##### `pll_utree_compute_lk`
 
