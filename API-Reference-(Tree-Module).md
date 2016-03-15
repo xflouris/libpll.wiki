@@ -15,7 +15,7 @@
 
 ### List of functions
 
-##### `pll_utree_TBR()`
+##### `pll_utree_TBR`
 
 ```C
 int pll_utree_TBR(pll_utree_t * b_edge,
@@ -39,7 +39,7 @@ Applies a TBR move (tree bisection and reconnection) to the tree by bisecting th
 
 ![TBR move 3](https://github.com/xflouris/assets/raw/master/libpll/images/moves/pll_utree_tbr4.png)
 
-##### `pll_utree_SPR()`
+##### `pll_utree_SPR`
 
 ```C
 int pll_utree_SPR(pll_utree_t * p_edge,
@@ -64,7 +64,7 @@ Applies a SPR move (subtree pruning and regrafting) to the tree by prunning `p_e
 ![SPR move rollback 1](https://github.com/xflouris/assets/raw/master/libpll/images/moves/pll_utree_spr4.png)
 ![SPR move rollback 2](https://github.com/xflouris/assets/raw/master/libpll/images/moves/pll_utree_spr5.png)
 
-##### `pll_utree_NNI()`
+##### `pll_utree_NNI`
 
 ```C
 int pll_utree_NNI(pll_utree_t * edge,
@@ -84,7 +84,7 @@ Applies a NNI move (nearest neighbor interchange) to the tree by interchanging t
 
 ![NNI move rollback](https://github.com/xflouris/assets/raw/master/libpll/images/moves/pll_utree_nni3.png)
 
-##### `pll_utree_traverse_apply()`
+##### `pll_utree_traverse_apply`
 
 ```C
 PLL_EXPORT int pll_utree_traverse_apply(pll_utree_t * root,
@@ -92,3 +92,23 @@ PLL_EXPORT int pll_utree_traverse_apply(pll_utree_t * root,
                                         int (*cb_post_trav)(pll_utree_t *, void *),
                                         void *data);
 ```
+
+Apply callback function by traversing the tree in pre- and post-order. Both callback functions are applied together while traversing the tree. `cb_pre_trav` will be applied in pre-order, and `cb_post_trav` in post-order.
+
+![utree traverse apply 1](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal1.png)
+
+For the above topology, `pll_utree_traverse_apply` will traverse the tree as depicted in the following image:
+
+![utree traverse apply 2](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal2.png)
+
+The pre-order callback function, `cb_pre_trav` is called the **first** time each node is visited: {9,5,6,10,7,1,2,8,3,4}
+
+![utree traverse apply 3](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal3.png)
+
+The post-order callback function, `cb_post_trav` is called the **last** time each node is visited: {5,6,9,1,2,7,3,4,8,10}. In addition, `cb_post_trav` returns an integer value that determines whether the function should continue traversing, or it should stop.
+
+![utree traverse apply 4](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal4.png)
+
+If both functions are defined, the calls are still executed in the described order, so they will be called interleaved: {pre(9), pre(5), post(5), pre(6), post(6), post(9), pre(10), pre(7), pre(1), post(1), pre(2), post(2), post(7), pre(8), pre(3), post(3), pre(4), post(4), post(8), post(10)}
+
+![utree traverse apply 3](https://github.com/xflouris/assets/raw/master/libpll/images/tree/traversal5.png)
