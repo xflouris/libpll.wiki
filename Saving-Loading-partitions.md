@@ -16,4 +16,29 @@ The **block header** contains the following:
 * _alignment:_ Memory alignment of the saved data. This is useful to check whether the memory alignment when saving and loading the data is the same or not, and proceed accordingly. A mismatch in the memory alignment becomes a problem when the number of states is not a multiple of the alignment size.
 * _block_len:_ Length of the data stored in the block.
 
-Saving data
+# Saving data
+
+First, we need to create the binary file and place the header:
+
+```C
+PLL_EXPORT FILE * pll_binary_create(const char * filename,
+                                    pll_binary_header_t * header,
+                                    int access_type,
+                                    int n_blocks);
+```
+
+* _header:_ Output parameter filled with the initial header information. In general users do not need to care about it anymore after calling this function.
+* _access_type:_ PLL_BINARY_ACCESS_SEQUENTIAL or PLL_BINARY_ACCESS_RANDOM
+* _n_blocks_: If _access_type_ is PLL_BINARY_ACCESS_RANDOM, we need to know or estimate a maximum number of blocks that will be stored in the file such that the space for the map can be allocated.
+
+Returns a file pointer to an open file (must be closed manually after storing the data).
+
+Next, we can store whatever we want in the binary file with `pll_binary_*_dump` functions. For example:
+
+```C
+PLL_EXPORT int pll_binary_custom_dump(FILE * bin_file,
+                                      int block_id,
+                                      void * data,
+                                      size_t size,
+                                      unsigned int attributes);
+```
