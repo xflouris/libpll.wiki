@@ -60,3 +60,36 @@ Save operations proceed as follows:
 # Loading data
 
 First, we need to open the binary file for reading and get the header:
+
+```C
+PLL_EXPORT FILE * pll_binary_open(const char * filename,
+                                  pll_binary_header_t * header);
+```
+* _header_ Output parameter with the header information contained in the file.
+Returns a file pointer to an open file (must be closed manually after reading the data).
+
+Optionally, if the file access is random we can read the map. That way we can know which blocks are stored, their IDs and the corresponding offsets. We can access arbitrary blocks anyway using the ID, but that means that the read operations need to search for the offset at the beginning of the file before actually reading the block.
+
+```C
+PLL_EXPORT pll_block_map_t * pll_binary_get_map(FILE * bin_file,
+                                                unsigned int * n_blocks);
+```
+* _n_blocks_ Output parameter with the number of blocks contained in the map
+
+Next, we can sequentially read the blocks, or access directly any arbitrary block if the file was defined as `random` access and we know the id with `pll_binary_*_load` functions. For example, loading custom memory chunks is the most generic case:
+
+```C
+PLL_EXPORT void * pll_binary_custom_load(FILE * bin_file,
+                                         int block_id,
+                                         size_t * size,
+                                         unsigned int * type,
+                                         unsigned int * attributes,
+                                         long int offset);
+```
+
+* _block_id_ The block identifier, if we know it.
+* _size_ Output parameter with the size of the memory chunk read.
+* _type_ Output parameter with the type of the block read.
+* _attributes_ Output parameter with the attributes of the block read.
+* _offset_ Can be a positive integer if we already know the offset, 0 for reading the next block sequentially, or `PLL_BINARY_ACCESS_SEEK` for retrieving it from the beginning of the file.
+Returns a pointer to the data read from the binary file.
