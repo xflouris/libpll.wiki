@@ -33,7 +33,7 @@ PLL_EXPORT FILE * pll_binary_create(const char * filename,
 
 Returns a file pointer to an open file (must be closed manually after storing the data).
 
-Next, we can store whatever we want in the binary file with `pll_binary_*_dump` functions. For example:
+Next, we can store whatever we want in the binary file with `pll_binary_*_dump` functions. For example, saving custom memory chunks is the most generic case:
 
 ```C
 PLL_EXPORT int pll_binary_custom_dump(FILE * bin_file,
@@ -42,3 +42,21 @@ PLL_EXPORT int pll_binary_custom_dump(FILE * bin_file,
                                       size_t size,
                                       unsigned int attributes);
 ```
+
+* _bin_file:_ The file pointer returned by the previous function.
+* _block_id:_ A custom block id. If access is random, it should be unique.
+* _data:_ The memory block to be saved.
+* _size:_ The size of _data_.
+* _attributes:_ Custom attributes for the function. For random access, it should contain at least `PLL_BINARY_ATTRIB_UPDATE_MAP` such that the map is updated accordingly.
+
+Save operations proceed as follows:
+
+1. Update the header (increasing _n_blocks_ by one).
+2. Update the map if necessary, adding a new entry with _block_id_ and the corresponding offset.
+3. Create and append the block header.
+3. Append the block _data_.
+
+
+# Loading data
+
+First, we need to open the binary file for reading and get the header:
