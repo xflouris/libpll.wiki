@@ -1,3 +1,5 @@
+> _Associated API reference:_ [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
+
 Transition probability matrices can be updated using the function
 
 ```C
