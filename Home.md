@@ -12,3 +12,4 @@ Welcome to the `libpll` wiki! You will find here more documentation material reg
   * [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps)
   * [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually)
   * [Setting base frequencies](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-base-frequencies)
+* [Updating transition probability matrices](https://github.com/xflouris/libpll/wiki/Updating-transition-probability-matrices)
