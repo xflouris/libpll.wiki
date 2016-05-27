@@ -4,9 +4,26 @@ We are always glad to receive suggestions and ideas on how to improve or extend 
 
 Adopt the coding style of the project. We understand you may have your own coding style with which you are familiar and happy, but mixing coding styles in one project may turn the code into a large mess. Therefore, we require that a single coding style is used within the `libpll` project. Some rules that **must** be followed:
 
-* Opening brackets **always** go to a new line, and are the only character on that new line. Same applies for closing brackets.
+* Opening brackets **always** go to a new line, and are the only character on that new line. The same applies for closing brackets. For example:
+```C
+for (i = 0; i < n; ++i)
+{
+  c[i] = a[i] * b[i];
+  d[i] = a[i] + b[i];
+}
+```
 * Indentation inside a scope is always two characters.
-* Never ever ever use tabs! We hate tabs! Set your editor to expand tabs to spaces. If you use [vim](http://www.vim.org) the command is `set expandtab`
+* Never ever ever use tabs! Set your editor to expand tabs to spaces. If you use [vim](http://www.vim.org), the command is `set expandtab`
+* The length of a line should not surpass 80 characters.
+* Variable declarations go to one line. Do not use line-breaks when declaring variables. The following is what you should avoid:
+```C
+int
+  a,b,c,
+  d,e;
+```
+* Produce your code in a modular way. Each file is one module. Functions used **only** within the particular file/module, must be declared as `static` to hint other developers that they do not need to read that particular function if they do not intend to do anything with your module.
+
+* Prefix all your 'public' (visible from outside of the file) function declarations with `PLL_EXPORT` which will add the export directive to the object files.
 
 ## Pushing to the repository
 
@@ -18,15 +35,17 @@ We want `libpll` to be the holy grail of the  likelihood function. Stable and co
 * you have tested the code and gives correct/meaningful results,
 * you have run the test-scripts, and no errors/memory leaks were detected.
 
-Once you pass the above requirements, you may push to the **dev** branch. Never push to the _master_ branch directly. The _master_ should contain a stable version at all times. Once, you commit and push to the _dev_ branch, one of the core `libpll` members will review your code, and merge it to the _master_ branch.
+Once you pass the above requirements, create your own branch, and make a **pull request** to the **dev** branch. Tomas or Diego will go through the code and merge it into the **dev** branch. 
+Never push to the _master_ branch directly. The _master_ should contain a stable version at all times. Once, your code is in the _dev_ branch, Tomas will merge it to the _master_ branch with the next `libpll` release.
 
-Also, try to minimize the number of your commits. Avoid unnecessary intermediate commits. We do not want to have the repository filled with meaningless commits.
+### IMPORTANT
+Before working with the repository, make sure you have a **clear understanding** of the Git `merge` and `rebase` commands, their differences, and when to use one or the other.
+
+**Never** use the `commit` command if you are working on the **dev** branch directly, unless you **finish and properly test** what you were working on. Anything on the **dev** branch is always double-checked by Tomas. Pushing incomplete code without testing means you are putting extra effort or wasting the time to someone else. Therefore, the easiest, especially when using more than one computer for code development, is to create your own branch e.g. **featureX** off **dev**, and use the Git `rebase` command to replay changes in **dev** to your own branch. Once the feature you were working on is finished, make a **pull request** for **dev**. Use the `commit` command **only** when necessary to avoid meaningless intermediate commits and keep the repository clean.
 
 ## Programming Language
 
 `libpll` is implemented fully in C with the use of Intel intrinsics for vector instructions, and occasionally parts in pure assembler.
-
-If you believe C++ and/or Java would have been better languages to use, then this project is probably not for you.
 
 ## License
 
