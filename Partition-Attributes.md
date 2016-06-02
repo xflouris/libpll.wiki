@@ -7,7 +7,8 @@ As a brief description, the attributes is a bitvector that contains attributes t
 In the interface, the individual attributes are defined as `PLL_ATTRIB_%`. In addition to these, some especial attributes with name `PLL_ATTRIB_%_MASK` are masks that cover a section of the bitvector for isolating a particular property. For example, `PLL_ATTRIB_ARCH_MASK` covers all different attributes regarding the architecture.
 
 ![attributes bitvector](https://github.com/xflouris/assets/raw/master/libpll/images/attributes.png)
-## Vector extensions
+
+## Architecture
 
 | Attribute | Value | Description |
 |-----------|-------|-------------|
@@ -28,7 +29,7 @@ attributes = PLL_ATTRIB_ARCH_CPU | PLL_ATTRIB_ARCH_SSE | PLL_ATTRIB_ARCH_AVX
 
 For this example, the fastest available implementation (among AVX, SSE and CPU) will be selected in runtime for each operation.
 
-## Tip pattern compression
+## Tip vectors
 
 | Attribute | Value |
 |-----------|-------|
