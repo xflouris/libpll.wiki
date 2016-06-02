@@ -17,22 +17,32 @@ In the interface, the individual attributes are defined as `PLL_ATTRIB_%`. In ad
 | PLL_ATTRIB_ARCH_AVX512 | (1 << 3) | Use AVX512 vector extensions |
 | PLL_ATTRIB_ARCH_MASK   |    0xF   | Mask covering all the attributes in this section |
 
-Attributes in this section determine whether vector extensions can be used for the core pll computations or not. `PLL_ATTRIB_ARCH_CPU` does not involve any particular bit, so if no attribute regarding the architecture is set, pll will work with no vector extensions.
+Attributes in this section determine whether vector extensions can be used for the core pll computations or not. `PLL_ATTRIB_ARCH_CPU` is implicit as it does not involve any particular bit, so if no attribute regarding the architecture is set or the selected architecture is not available for any particular operation, pll will work with no vector extensions.
 
+Architecture attributes are compatible between each other. That means that the attributes can be set as, for example, 
+
+```
+attributes = PLL_ATTRIB_ARCH_CPU | PLL_ATTRIB_ARCH_SSE | PLL_ATTRIB_ARCH_AVX
+```
+
+For this example, the fastest available implementation (among AVX, SSE and CPU) will be selected in runtime for each operation.
 
 ## Tip pattern compression
-
-//TODO: Complete
 
 | Attribute | Value |
 |-----------|-------|
 | PLL_ATTRIB_PATTERN_TIP | (1 << 4) |
 
+//TODO: Complete
+
 ## Ascertainment bias correction
 
-/* ascertainment correction */
-#define PLL_ATTRIB_ASC_BIAS_LEWIS        (1 << 5)
-#define PLL_ATTRIB_ASC_BIAS_FELSENSTEIN  (2 << 5)
-#define PLL_ATTRIB_ASC_BIAS_STAMATAKIS   (3 << 5)
-#define PLL_ATTRIB_ASC_BIAS_MASK         (7 << 5)
-#define PLL_ATTRIB_ASC_BIAS_FLAG         (1 << 8)
+See [Ascertainment bias correction]([API Reference](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for specific information.
+
+| Attribute | Value | Description |
+|-----------|-------|-------------|
+| PLL_ATTRIB_ASC_BIAS_LEWIS       | (1 << 5) | Use Lewis correction |
+| PLL_ATTRIB_ASC_BIAS_FELSENSTEIN | (2 << 5) |  |
+| PLL_ATTRIB_ASC_BIAS_STAMATAKIS  | (3 << 5) |  |
+| PLL_ATTRIB_ASC_BIAS_MASK        | (7 << 5) |  |
+| PLL_ATTRIB_ASC_BIAS_FLAG        | (1 << 8) |  |
