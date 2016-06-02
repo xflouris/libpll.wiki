@@ -37,12 +37,16 @@ For this example, the fastest available implementation (among AVX, SSE and CPU) 
 
 ## Ascertainment bias correction
 
-See [Ascertainment bias correction](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for specific information.
-
 | Attribute | Value | Description |
 |-----------|-------|-------------|
 | PLL_ATTRIB_ASC_BIAS_LEWIS       | (1 << 5) | Use Lewis correction |
-| PLL_ATTRIB_ASC_BIAS_FELSENSTEIN | (2 << 5) |  |
-| PLL_ATTRIB_ASC_BIAS_STAMATAKIS  | (3 << 5) |  |
-| PLL_ATTRIB_ASC_BIAS_MASK        | (7 << 5) |  |
-| PLL_ATTRIB_ASC_BIAS_FLAG        | (1 << 8) |  |
+| PLL_ATTRIB_ASC_BIAS_FELSENSTEIN | (2 << 5) | Use Felsenstein correction |
+| PLL_ATTRIB_ASC_BIAS_STAMATAKIS  | (3 << 5) | Use Stamatakis correction |
+| PLL_ATTRIB_ASC_BIAS_MASK        | (7 << 5) | Mask covering the correction type |
+| PLL_ATTRIB_ASC_BIAS_FLAG        | (1 << 8) | Flag determining asc bias support in the partition |
+
+Attributes in this section control whether the likelihood scores and derivatives are corrected for invariant sites or not by using ascertainment bias correction (from now on and in this section, _ABC_) algorithms. The `PLL_ATTRIB_%` values here work slightly different from a usual bitvector implementation. A set of 3 bits, from 5th to 7th, selects the _ABC_ algorithm that will correct the likelihood scores. Additionally, 8th bit (`PLL_ATTRIB_ASC_BIAS_FLAG`) determines whether the partition is able to support _ABC_ or not.
+
+If the client code intends to use _ABC_, prior to create the partition the algorithm can be selected. However, another possibility is to set the `PLL_ATTRIB_ASC_BIAS_FLAG` and set (or change) the algorithm later by calling `pll_set_asc_bias_type()`. However, if the partition was created without _ABC_ support, calling `pll_set_asc_bias_type()` will fail since the CLVs were not properly allocated to support _ABC_.
+
+See the [ascertainment bias correction](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for specific and detailed information.
