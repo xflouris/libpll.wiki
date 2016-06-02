@@ -39,11 +39,11 @@ For this example, the fastest available implementation (among AVX, SSE and CPU) 
 
 | Attribute | Value | Description |
 |-----------|-------|-------------|
-| PLL_ATTRIB_ASC_BIAS_LEWIS       | (1 << 5) | Use Lewis correction |
-| PLL_ATTRIB_ASC_BIAS_FELSENSTEIN | (2 << 5) | Use Felsenstein correction |
-| PLL_ATTRIB_ASC_BIAS_STAMATAKIS  | (3 << 5) | Use Stamatakis correction |
-| PLL_ATTRIB_ASC_BIAS_MASK        | (7 << 5) | Mask covering the correction type |
-| PLL_ATTRIB_ASC_BIAS_FLAG        | (1 << 8) | Flag determining asc bias support in the partition |
+| PLL_ATTRIB_ASC_BIAS_LEWIS       | (1<<5) | Use Lewis correction |
+| PLL_ATTRIB_ASC_BIAS_FELSENSTEIN | (2<<5) | Use Felsenstein correction |
+| PLL_ATTRIB_ASC_BIAS_STAMATAKIS  | (3<<5) | Use Stamatakis correction |
+| PLL_ATTRIB_ASC_BIAS_MASK        | (7<<5) | Mask covering the correction type |
+| PLL_ATTRIB_ASC_BIAS_FLAG        | (1<<8) | Flag determining asc bias support in the partition |
 
 Attributes in this section control whether the likelihood scores and derivatives are corrected for invariant sites or not by using ascertainment bias correction (from now on and in this section, _ABC_) algorithms. The `PLL_ATTRIB_%` values here work slightly different from a usual bitvector implementation. A set of 3 bits, from 5th to 7th, selects the _ABC_ algorithm that will correct the likelihood scores. Additionally, 8th bit (`PLL_ATTRIB_ASC_BIAS_FLAG`) determines whether the partition is able to support _ABC_ or not.
 
