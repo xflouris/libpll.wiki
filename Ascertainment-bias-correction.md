@@ -2,16 +2,20 @@
 
 Ascertainment bias correction is useful for binary/morphological datasets that only contain variable sites. The   identical morphological features are usually not included in the alignments, hence you need to correct for this,   see, e.g., [Lewis (2001)](http://sysbio.oxfordjournals.org/content/50/6/913.short).
 
-PLL supports currently 3 different algorithms for ascertainment bias correction: 
+PLL currently supports 3 different algorithms for ascertainment bias correction: 
 
 * Standard acquisition bias correction (Lewis 2001): `PLL_ATTRIB_ASC_BIAS_LEWIS`
 * Reconstituted likelihood (Kuhner et al. 2000, McGill et al. 2013): `PLL_ATTRIB_ASC_BIAS_FELSENSTEIN`
   This correction introduced by Joe Felsenstein allows to explicitly specify the number of invariable sites one wants to correct for. 
-* Refined reconstituted likelihood correction:
+* Refined reconstituted likelihood correction (Leaché et al. 2015): `PLL_ATRIB_ASC_BIAS_STAMATAKIS`
   A correction introduced by Alexandros Stamatakis that requires to explicitly specify the number of invariable sites for each character (if known) one wants to correct for.
+
+Note:
+* PLL will return an error if ascertainment bias correction is used together with a proportion of invariant sites. Nevertheless, both approaches can be used with the same `pll_partition_t` structure if either the proportion of invariant sites is set to 0.0 for every matrix or no `PLL_ATRIB_ASC_BIAS` algorithm attribute is set, although `PLL_ATTRIB_ASC_BIAS_FLAG` can be active. However, the client code is responsible for disallowing or preventing the use of ascertainment bias correction when the data contains empirical invariable sites (i.e., all tip CLVs are equal for a particular site).
 
 ## References
 
 * Kuhner, M. K., P. Beerli, J. Yamato, and J. Felsenstein. 2000. Usefulness of single nucleotide polymorphism data for estimating population parameters. Genetics 156:439–447.
+* Leaché, A. D., Banbury, B. L., Felsenstein, J., de Oca, A. N. M., & Stamatakis, A. 2015. Short tree, long tree, right tree, wrong tree: new acquisition bias corrections for inferring SNP phylogenies. Systematic biology, syv053.
 * Lewis P.O. 2001. A likelihood approach to estimating phylogeny from discrete morphological character data. Syst. Biol. 50:913–925.
 * McGill, J. R., E. A. Walkup, and M. K. Kuhner. 2013. Correcting coalescent analyses for panel-based SNP ascertainment. Genetics 193:1185–1196.
