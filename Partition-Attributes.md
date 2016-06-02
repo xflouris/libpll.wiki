@@ -37,7 +37,7 @@ For this example, the fastest available implementation (among AVX, SSE and CPU) 
 
 ## Ascertainment bias correction
 
-See [Ascertainment bias correction]([API Reference](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for specific information.
+See [Ascertainment bias correction](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for specific information.
 
 | Attribute | Value | Description |
 |-----------|-------|-------------|
