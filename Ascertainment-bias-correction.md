@@ -15,7 +15,11 @@ Note:
 
 ## Implementation
 
-When an ascertainment bias correction attribute `PLL_ATTRIB_ASC_BIAS_%` is set when calling `pll_partition_create()`, the library allocates additional space in the CLVs for storing also the invariant sites. Hence, if there are _n_ sites, CLVs will have capacity for _n+s_ sites, where _s_ is the number of states. However, `partition->sites` will still contain the value _n_. The additional space is used only internally and it is transparent to the client code.
+When an ascertainment bias correction flag `PLL_ATTRIB_ASC_BIAS_%` is set when calling `pll_partition_create()`, the library allocates additional space in the CLVs for storing also the invariant sites. Hence, if there are _n_ sites, CLVs will have capacity for _n+s_ sites, where _s_ is the number of states. However, `partition->sites` will still contain the value _n_. The additional space is used only internally and it is transparent to the client code. For this section we will differentiate between regular sites (_n_) and additional sites (_s_).
+
+`pll_update_partials()` and `pll_update_sumtable()` will update the additional sites as if they were regular sites. The library will automatically determine the effective number of sites according to `partition->attributes`. 
+
+However, these additional sites have a special treatment in `pll_compute_%_likelihood()` and in `pll_compute_likelihood_derivatives()`. The likelihood and derivatives are the sum of 2 factors: the regular likelihood and derivatives, computed over the _n_ sites; and the correction, computed as a function (according to the ascertainment bias correction method) of the per-site likelihood scores of the additional sites.
 
 ## References
 
