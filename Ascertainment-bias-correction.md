@@ -10,6 +10,8 @@ PLL currently supports 3 different algorithms for ascertainment bias correction:
 * Refined reconstituted likelihood correction (Leaché et al. 2015): `PLL_ATRIB_ASC_BIAS_STAMATAKIS`
   A correction introduced by Alexandros Stamatakis that requires to explicitly specify the number of invariable sites for each character (if known) one wants to correct for.
 
+In general, the correction is transparent to the client code. There is no need to take any additional action apart from setting the proper flag when the partition is created (`PLL_ATTRIB_ASC_BIAS_%`), and also setting the number of invariant sites (or `asc_state_weights`) by calling `pll_set_asc_state_weights()` in case the method depends on them (i.e., Felsenstein's and Stamatakis' methods). Felsenstein's method does not require the composition of the invariant sites, but only the sum of them, so the weights can be arbitrarily set with the only constraint that they must sum correctly to the total number of invariant sites.
+
 Note:
 * PLL will return an error if ascertainment bias correction is used together with a proportion of invariant sites. Nevertheless, both approaches can be used with the same `pll_partition_t` structure if either the proportion of invariant sites is set to 0.0 for every matrix or no `PLL_ATRIB_ASC_BIAS` algorithm attribute is set, although `PLL_ATTRIB_ASC_BIAS_FLAG` can be active. However, the client code is responsible for disallowing or preventing the use of ascertainment bias correction when the data contains empirical invariable sites (i.e., all tip CLVs are equal for a particular site).
 
