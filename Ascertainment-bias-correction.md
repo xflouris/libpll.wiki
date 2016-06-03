@@ -13,6 +13,10 @@ PLL currently supports 3 different algorithms for ascertainment bias correction:
 Note:
 * PLL will return an error if ascertainment bias correction is used together with a proportion of invariant sites. Nevertheless, both approaches can be used with the same `pll_partition_t` structure if either the proportion of invariant sites is set to 0.0 for every matrix or no `PLL_ATRIB_ASC_BIAS` algorithm attribute is set, although `PLL_ATTRIB_ASC_BIAS_FLAG` can be active. However, the client code is responsible for disallowing or preventing the use of ascertainment bias correction when the data contains empirical invariable sites (i.e., all tip CLVs are equal for a particular site).
 
+## Implementation
+
+When an ascertainment bias correction attribute `PLL_ATTRIB_ASC_BIAS_%` is set when calling `pll_partition_create()`, the library allocates additional space in the CLVs for storing also the invariant sites. Hence, if there are _n_ sites, CLVs will have capacity for _n+s_ sites, where _s_ is the number of states. However, `partition->sites` will still contain the value _n_. The additional space is used only internally and it is transparent to the client code.
+
 ## References
 
 * Kuhner, M. K., P. Beerli, J. Yamato, and J. Felsenstein. 2000. Usefulness of single nucleotide polymorphism data for estimating population parameters. Genetics 156:439–447.
