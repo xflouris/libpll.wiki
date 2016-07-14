@@ -37,3 +37,44 @@ However, we also need to take into account that instead of the product of the pe
 likelihoods, we work with the sum of the per-site log-likelihoods. Therefore,
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv6.png)
+
+## Implementation
+
+The PLL offers 2 functions for computing the likelihood derivatives: ‘pll update sumtable()‘
+and ‘pll compute likelihood derivatives()‘. whose parameters are described below. The
+sumtable is an alligned matrix of size sites x rates x states padded that contains the con-
+stant part of the likelihood function when computing the likelihood derivatives. It must be
+allocated by the client code as:
+
+```C
+TODO
+```
+
+Then, prior to compute the likelihood derivatives, the sumtable must be computed for
+the branch where we want to derivate. It is important that the parent and child clv buffers
+are correctly updated.
+
+```C
+TODO
+```
+
+With the correct updated sumtable, one can compute the likelihood derivatives at the
+branch selected before for the given length by calling ‘pll compute likelihood derivatives()‘.
+This function is not computationally expensive compared to ‘pll update sumtable()‘
+
+```C
+TODO
+```
+
+# Newton-Raphson optimization
+
+Newton’s method is an iterative method for approximating the roots of a function. For
+finding the local optima, we need to find the roots of the first derivative of the function.
+Figure below shows a graph of a function, and its first and second derivatives. The graph
+is divided in 4 intervals, a..d. x 2 and x 4 are inflection points of f(x) In intervals a and d,
+f(x) is concave down, while in intervals b and c it is concave up. NR method, defined as
+in Equation 2, will converge to x 0 , x 3 or x 5 depending on the concavity of the function,
+that is, depending on the signs of the first and second derivatives. If the product of the
+signs of first and second derivatives is positive, NR method moves to the left, since the
+increment, ∆x = −f'(x)/f''(x) < 0, and it moves to the right otherwise (i.e., if ∆x > 0).
+This information is summarized in Table 1.
