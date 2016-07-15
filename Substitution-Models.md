@@ -3,6 +3,12 @@ _**[DRAFT]**_
 
 ### Proportion of invariant sites
 
+When a proportion of invariant sites is into consideration, branch lengths are properly scaled during the P-matrix computation. However, it also affects the log-likelihood:
+
+where _p_ is the proportion of invariant sites, _LKi(t)_ is the site likelihood assuming it is variable and _LK*i(t)_ is the site likelihood assuming it is invariable.
+
+![proportion of invariant sites](https://github.com/xflouris/assets/raw/master/libpll/images/pinvar.png)
+
 If we want to use models considering a proportion of invariant sites (commonly denominated as +I models), `pll` provides the following instructions:
 
 ```C
