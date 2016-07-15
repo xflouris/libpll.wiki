@@ -34,7 +34,11 @@ stant part of the likelihood function when computing the likelihood derivatives.
 allocated by the client code as:
 
 ```C
-TODO
+double * sumtable = pll_aligned_alloc(sizeof(double) *
+                                      partition->sites *
+                                      partition->rate_cats *
+                                      partition->states_padded *
+                                      partition->alignment);
 ```
 
 Then, prior to compute the likelihood derivatives, the sumtable must be computed for
@@ -42,7 +46,11 @@ the branch where we want to derivate. It is important that the parent and child 
 are correctly updated.
 
 ```C
-TODO
+PLL_EXPORT int pll_update_sumtable(pll_partition_t * partition,
+                                   unsigned int parent_clv_index,
+                                   unsigned int child_clv_index,
+                                   const unsigned int * params_indices,
+                                   double *sumtable);
 ```
 
 With the correct updated sumtable, one can compute the likelihood derivatives at the
@@ -50,7 +58,14 @@ branch selected before for the given length by calling ‘pll compute likelihood
 This function is not computationally expensive compared to ‘pll update sumtable()‘
 
 ```C
-TODO
+PLL_EXPORT double pll_compute_likelihood_derivatives(pll_partition_t * partition,
+                                                     int parent_scaler_index,
+                                                     int child_scaler_index,
+                                                     double branch_length,
+                                                     const unsigned int * params_indices,
+                                                     const double * sumtable,
+                                                     double * d_f,
+                                                     double * dd_f);
 ```
 
 # Newton-Raphson optimization
