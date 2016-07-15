@@ -225,7 +225,7 @@ typedef struct
 | `scale_buffer`  | Array of scale buffers (not yet implemented) |
 | `frequencies`   | Array of `rate_matrices` arrays of base frequencies. Each array contains exactly `states` elements of size `double` |
 | `prop_invar`    | Array of `rate_matrices` proportions of invariant/invariable sites of size `double` |
-| `invariant`     | Array of size `sites` where _i_-th element indicates whether _i_-th site is invariant. If it is invariant it is set to `-1`. Otherwise, it is set to the index of frequency array that the character of the site is represented by |
+| `invariant`     | Array of size `sites` where _i_-th element indicates whether _i_-th site is invariant. If it is invariant it is set to the index of frequency array that the character of the site is represented by. Otherewise, it is set to -1 |
 | `eigen_decomp_valid` | indicates whether the eigen decomposition is cached and valid. If it is, then `eigen_decomp_valid` is set to 1, 0 otherwise |
 | `eigenvecs`      | Array of `rate_matrices` linearized arrays of eigen vectors. Entry _i_ contains the eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
 | `inv_eigenvecs`  | Array of `rate_matrices` linearized arrays of inverse eigen vectors. Entry _i_ contains the inverse eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
