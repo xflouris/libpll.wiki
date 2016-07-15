@@ -1,20 +1,13 @@
-Optimization methods like L-BFGS-B or Newton-Raphson (NR) require the computation or
-the likelihood function derivatives. In particular, NR method requires us to evaluate both
-the function f (x), its first derivative f'(x), and its second derivative f''(x) at an arbitrary
-point x. Derivating the likelihood function over certain parameters is not easy at all, so in
-methods like L-BFGS-B where only the first derivative is required, we use an approximation
+Optimization methods like L-BFGS-B or Newton-Raphson (NR) require the computation or the likelihood function derivatives. In particular, NR method requires us to evaluate both the function f (x), its first derivative f'(x), and its second derivative f''(x) at an arbitrary point x. Derivating the likelihood function over certain parameters is not easy at all, so in methods like L-BFGS-B where only the first derivative is required, we use an approximation
 instead of the actual derivative:
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv1.png)
 
-Nevertheless, for branch length optimization we can easily compute the derivatives, and
-hence the optimization procedure will be more accurate. In particular, NR method for
-optimization (or, in other words, NR for approximating the root of the first derivative) is as
-follows:
+Nevertheless, for branch length optimization we can easily compute the derivatives, and hence the optimization procedure will be more accurate. In particular, NR method for optimization (or, in other words, NR for approximating the root of the first derivative) is as follows:
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv2.png)
 
-In our case, f (x) is the likelihood function, so the NR formula is then:
+In our case, f(x) is the likelihood function, so the NR formula is then:
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv3.png)
 
@@ -22,19 +15,13 @@ where,
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv4.png)
 
-P r (t) is the P matrix computed for rate r and branch length t. U , λ is the eigende-
-composition of the Q matrix (eigenvectors and eigenvalues). Although NR algorithm is not
-covered in this section, it is the main motivation for computing the first and second likeli-
-hood derivatives. P (t) is the only element in the likelihood formula that depends on t. When
-derivating the likelihood function and iterating over the branch lengths, everything else but
+P^r(t) is the P matrix computed for rate r and branch length t. U,λ is the eigendecomposition of the Q matrix (eigenvectors and eigenvalues). Although NR algorithm is not covered in this section, it is the main motivation for computing the first and second likelihood derivatives. P(t) is the only element in the likelihood formula that depends on t. When derivating the likelihood function and iterating over the branch lengths, everything else but
 the P matrix remains constant, so we can focus on the P matrix derivatives:
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv5.png)
 
-Finally, in order to compute the likelihood derivatives we only need to combine equations 6
-amd 7 with equation 4.
-However, we also need to take into account that instead of the product of the per-site
-likelihoods, we work with the sum of the per-site log-likelihoods. Therefore,
+Finally, in order to compute the likelihood derivatives we only need to combine equations 6 and 7 with equation 4.
+However, we also need to take into account that instead of the product of the per-site likelihoods, we work with the sum of the per-site log-likelihoods. Therefore,
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv6.png)
 
@@ -68,13 +55,13 @@ TODO
 
 # Newton-Raphson optimization
 
-Newton’s method is an iterative method for approximating the roots of a function. For
-finding the local optima, we need to find the roots of the first derivative of the function.
-Figure below shows a graph of a function, and its first and second derivatives. The graph
-is divided in 4 intervals, a..d. x 2 and x 4 are inflection points of f(x) In intervals a and d,
-f(x) is concave down, while in intervals b and c it is concave up. NR method, defined as
-in Equation 2, will converge to x 0 , x 3 or x 5 depending on the concavity of the function,
-that is, depending on the signs of the first and second derivatives. If the product of the
-signs of first and second derivatives is positive, NR method moves to the left, since the
-increment, ∆x = −f'(x)/f''(x) < 0, and it moves to the right otherwise (i.e., if ∆x > 0).
-This information is summarized in Table 1.
+Newton’s method is an iterative method for approximating the roots of a function. For finding the local optima, we need to find the roots of the first derivative of the function. Figure below shows a graph of a function, and its first and second derivatives. The graph is divided in 4 intervals, a..d. x 2 and x 4 are inflection points of f(x) In intervals a and d, f(x) is concave down, while in intervals b and c it is concave up. NR method, defined as in Equation 2, will converge to x 0 , x 3 or x 5 depending on the concavity of the function, that is, depending on the signs of the first and second derivatives. If the product of the signs of first and second derivatives is positive, NR method moves to the left, since the increment, ∆x = −f'(x)/f''(x) < 0, and it moves to the right otherwise (i.e., if ∆x > 0). This information is summarized in Table 1.
+
+![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/deriv5.png)
+
+| interval | concavity | convergence | 1st der | 2nd der | move     |
+|----------|-----------|-------------|---------|---------|----------|
+| a        | up        | x1          | +       | +       | left(+)  |
+| b        | down      | x3          | +       | -       | right(-) |
+| c        | down      | x3          | -       | -       | left(+)  |
+| d        | up        | x5          | -       | +       | right(+) |
