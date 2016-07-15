@@ -65,3 +65,6 @@ Newton’s method is an iterative method for approximating the roots of a functi
 | b        | down      | x3          | +       | -       | right(-) |
 | c        | down      | x3          | -       | -       | left(+)  |
 | d        | up        | x5          | -       | +       | right(+) |
+Table 1: Properties of NR method in the 4 intervals defined in Figure 1. “convergence” is
+the point NR method will converve to, if the initial point lies within the interval. “move” is
+the direction the NR method takes within the interval.
