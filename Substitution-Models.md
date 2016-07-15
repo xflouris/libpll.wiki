@@ -1,4 +1,50 @@
 _**[DRAFT]**_
+## Rate heterogeneity among sites
+
+### Proportion of invariant sites
+
+If we want to use models considering a proportion of invariant sites (commonly denominated as +I models), `pll` provides the following instructions:
+
+```C
+unsigned int pll_count_invariant_sites(pll_partition_t * partition,
+                                       unsigned int * state_inv_count);
+int pll_update_invariant_sites(pll_partition_t * partition);
+int pll_update_invariant_sites_proportion(pll_partition_t * partition,
+                                          unsigned int params_index,
+                                          double prop_invar);
+```
+Note the following important fields in `pll_partition_t` structure:
+
+```C
+typedef struct pll_partition
+{
+  ...
+  double * prop_invar;
+  int * invariant;
+  ...
+} pll_partition_t;
+```
+
+`prop_invar` is the proportion of invariant sites parameter, and `invariant` is a fixed vector with the same length as the sequences, that contains either '-1' if the site is not invariant, or the encoded site state otherwise.
+
+for example,
+```
+MSA:        A A C T G G T
+            C A T T A G T
+            C A C T A G T
+            A A C T A G T
+            -------------
+invariant:  x A x T x G T
+```
+where 'x' would be -1, and A,G,T the encoded state.
+
+The `invariant` vector needs to be computed after setting the tip states, and it does not need to be updated anymore. However, this is automatically done when calling `pll_set_invariant_sites_proportion()` with an argument greater than 0. Of course, it is important to set the tip states before calling this function. Otherwise the function will return an error.
+
+Each time the proportion of invariant sites _p_ is updated, effective branch lengths for computing the P-matrices are scaled to a factor of (_1-p_). Therefore, it is also necessary to update _all_ the probability matrices by calling `pll_update_prob_matrices()`
+
+If for some reason the sequences are changed during the execution, the `invariant` vector could become invalid. In such a case, the client code should explicitly update the vector by calling `pll_update_invariant_sites()`.
+
+    each time the proportion of invariant sites is updated, it is also necessary to update the probability matrices: pll_update_prob_matrices(...)
 
 # Models of amino acid replacement
 
