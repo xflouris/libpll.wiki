@@ -1,4 +1,4 @@
-Optimization methods like L-BFGS-B or Newton-Raphson (NR) require the computation or the likelihood function derivatives. In particular, NR method requires us to evaluate both the function f (x), its first derivative f'(x), and its second derivative f''(x) at an arbitrary point x. Derivating the likelihood function over certain parameters is not easy at all, so in methods like L-BFGS-B where only the first derivative is required, we use an approximation
+Optimization methods like L-BFGS-B or Newton-Raphson (NR) require the computation or the likelihood function derivatives. In particular, NR method requires us to evaluate both the function f(x), its first derivative f'(x), and its second derivative f''(x) at an arbitrary point x. Derivating the likelihood function over certain parameters is not easy at all, so in methods like L-BFGS-B where only the first derivative is required, we use an approximation
 instead of the actual derivative:
 
 ![lk derivatives](https://github.com/xflouris/assets/raw/master/libpll/images/newton/deriv1.png)
@@ -68,10 +68,10 @@ Newton’s method is an iterative method for approximating the roots of a functi
 
 | interval | concavity | convergence | 1st der | 2nd der | move     |
 |----------|-----------|-------------|---------|---------|----------|
-| a        | up        | x1          | +       | +       | left(+)  |
-| b        | down      | x3          | +       | -       | right(-) |
-| c        | down      | x3          | -       | -       | left(+)  |
-| d        | up        | x5          | -       | +       | right(+) |
+| a        | up        | x0          | +       | +       | left(+)  |
+| b        | down      | x2          | +       | -       | right(-) |
+| c        | down      | x2          | -       | -       | left(+)  |
+| d        | up        | x4          | -       | +       | right(+) |
 Table 1: Properties of NR method in the 4 intervals defined in Figure 1. “convergence” is
 the point NR method will converve to, if the initial point lies within the interval. “move” is
 the direction the NR method takes within the interval.
