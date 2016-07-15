@@ -47,7 +47,7 @@ PLL_EXPORT int pll_update_sumtable(pll_partition_t * partition,
                                    double *sumtable);
 ```
 
-With the correct updated sumtable, one can compute the likelihood derivatives at the branch selected before for the given length by calling `pll_compute_likelihood_derivatives()`. This function is not computationally expensive compared to `pll_update_sumtable()`
+With the correct updated sumtable, one can compute the likelihood derivatives at the branch selected before for the given length by calling `pll_compute_likelihood_derivatives()`. This function is not computationally expensive compared to `pll_update_sumtable()` and can be iteratively used for the different branch length proposals.
 
 ```C
 PLL_EXPORT double pll_compute_likelihood_derivatives(pll_partition_t * partition,
