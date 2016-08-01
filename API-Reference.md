@@ -266,7 +266,7 @@ PLL_ATTRIB_ASC_BIAS_FELSENSTEIN
 PLL_ATTRIB_ASC_BIAS_STAMATAKIS
 ```
 
-Partition must have been created with `PLL_ATTRIB_ASC_BIAS_MASK` flag active. Otherwise, this function returns an error. Check the [Ascertainment Bias Correction](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for more details.
+Partition must have been created with `PLL_ATTRIB_ASC_BIAS_MASK` flag active. Otherwise, this function returns an error. Check the [[Ascertainment Bias Correction]] section for more details.
 
 ##### `pll_set_asc_state_weights()`
 
