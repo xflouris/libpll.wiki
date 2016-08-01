@@ -1,3 +1,7 @@
+## Can I use `libpll` for my project?
+
+Yes. `libpll` is especially interesting for those projects where the intersection among the project's algorithms and those implemented in the library is not empty.
+
 ## When I call `pll_xxx` function, it returns `PLL_FAILURE` and it does nothing.
 
 There are many different reasons why the calls might fail. `pll_errno` and `pll_errmsg` probably contain useful information about what happened.
