@@ -19,43 +19,45 @@
 * [`pll_compute_edge_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_edge_loglikelihood)
 
 ### Alignment parsing
-* `pll_fasta_open()`
-* `pll_fasta_getnext()`
-* `pll_fasta_close()`
-* `pll_fasta_rewind()`
-* `pll_fasta_getfilesize()`
-* `pll_fasta_getfilepos()`
+* [`pll_fasta_open()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_open)
+* [`pll_fasta_getnext()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_getnext)
+* [`pll_fasta_close()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_close)
+* [`pll_fasta_rewind()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_rewind)
+* [`pll_fasta_getfilesize()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_getfilesize)
+* [`pll_fasta_getfilepos()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_getfilepos)
 
 ### Unrooted tree parsing and manipulation
-* [`pll_utree_parse_newick()`
-* [`pll_utree_destroy()`
-* [`pll_utree_show_ascii()`
-* [`pll_utree_export_newick()`
-* [`pll_utree_traverse()`
-* [`pll_utree_query_tipnodes()`
-* [`pll_utree_query_innernodes()`
-* [`pll_utree_create_operations()`
-* [`pll_utree_clone()`
-* [`pll_utree_reset_template_indices()`
-* [`pll_utree_check_integrity()`
+* [`pll_utree_parse_newick()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_parse_newick)
+* [`pll_utree_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_destroy)
+* [`pll_utree_show_ascii()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_show_ascii)
+* [`pll_utree_export_newick()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_export_newick)
+* [`pll_utree_traverse()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_traverse)
+* [`pll_utree_query_tipnodes()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_query_tipnodes)
+* [`pll_utree_query_innernodes()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_query_innernodes)
+* [`pll_utree_create_operations()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_create_operations)
+* [`pll_utree_clone()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_clone)
+* [`pll_utree_reset_template_indices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_reset_template_indices)
+* [`pll_utree_check_integrity()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_check_integrity)
+* [`pll_utree_every()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_every)
 
 ### Rooted tree parsing and manipulation
-* `pll_rtree_parse_newick()`
-* `pll_rtree_destroy()`
-* `pll_rtree_show_ascii()`
-* `pll_rtree_export_newick()`
-* `pll_rtree_traverse()`
-* `pll_rtree_query_tipnodes()`
-* `pll_rtree_query_innernodes()`
-* `pll_rtree_create_operations()`
+* [`pll_rtree_parse_newick()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_parse_newick)
+* [`pll_rtree_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_destroy)
+* [`pll_rtree_show_ascii()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_show_ascii)
+* [`pll_rtree_export_newick()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_export_newick)
+* [`pll_rtree_traverse()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_traverse)
+* [`pll_rtree_query_tipnodes()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_query_tipnodes)
+* [`pll_rtree_query_innernodes()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_query_innernodes)
+* [`pll_rtree_create_operations()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_create_operations)
+* [`pll_utree_t * pll_rtree_unroot()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_unroot)
 
 ### Auxiliary functions
-* `pll_compute_gamma_cats()`
-* `pll_show_pmatrix()`
-* `pll_show_clv()`
-* `pll_dlist_append()`
-* `pll_dlist_prepend()`
-* `pll_dlist_remove()`
+* [`pll_compute_gamma_cats()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_gamma_cats)
+* [`pll_show_pmatrix()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_pmatrix)
+* [`pll_show_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_clv)
+* [`pll_dlist_append()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_append)
+* [`pll_dlist_prepend()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_prepend)
+* [`pll_dlist_remove()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_remove)
 
 ### Data structures
 
