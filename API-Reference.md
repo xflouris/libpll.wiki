@@ -190,46 +190,93 @@ Computes a list of `count` transition probability matrices. Array `matrix_indice
 ##### `pll_update_partials()`
 
 ```C
+void pll_update_partials(pll_partition_t * partition,
+                         const pll_operation_t * operations,
+                         unsigned int count);
 ```
 
 ##### `pll_compute_root_loglikelihood()`
 
 ```C
+double pll_compute_root_loglikelihood(pll_partition_t * partition,
+                                      unsigned int clv_index,
+                                      int scaler_index,
+                                      const unsigned int * freqs_index,
+                                      double * persite_lnl);
 ```
 
 ##### `pll_compute_edge_loglikelihood()`
 
 ```C
+double pll_compute_edge_loglikelihood(pll_partition_t * partition,
+                                      unsigned int parent_clv_index,
+                                      int parent_scaler_index,
+                                      unsigned int child_clv_index,
+                                      int child_scaler_index,
+                                      unsigned int matrix_index,
+                                      const unsigned int * freqs_index,
+                                      double * persite_lnl);
+```
+
+##### `pll_update_sumtable()`
+
+```C
+int pll_update_sumtable(pll_partition_t * partition,
+                           unsigned int parent_clv_index,
+                           unsigned int child_clv_index,
+                           const unsigned int * params_indices,
+                           double *sumtable);
+```
+##### `pll_compute_likelihood_derivatives()`
+
+```C
+int pll_compute_likelihood_derivatives(pll_partition_t * partition,
+                                       int parent_scaler_index,
+                                       int child_scaler_index,
+                                       double branch_length,
+                                       const unsigned int * params_indices,
+                                       const double * sumtable,
+                                       double * d_f,
+                                       double * dd_f);
 ```
 
 ##### `pll_fasta_open()`
 
 ```C
+pll_fasta_t * pll_fasta_open(const char * filename,
+                             const unsigned int * map);
 ```
 
 ##### `pll_fasta_getnext()`
 
 ```C
+int pll_fasta_getnext(pll_fasta_t * fd, char ** head,
+                      long * head_len,  char ** seq,
+                      long * seq_len, long * seqno);
 ```
 
 ##### `pll_fasta_close()`
 
 ```C
+void pll_fasta_close(pll_fasta_t * fd);
 ```
 
 ##### `pll_fasta_rewind()`
 
 ```C
+int pll_fasta_rewind(pll_fasta_t * fd);
 ```
 
 ##### `pll_fasta_getfilesize()`
 
 ```C
+long pll_fasta_getfilesize(pll_fasta_t * fd);
 ```
 
 ##### `pll_fasta_getfilepos()`
 
 ```C
+long pll_fasta_getfilepos(pll_fasta_t * fd);
 ```
 
 ##### `pll_utree_parse_newick()`
