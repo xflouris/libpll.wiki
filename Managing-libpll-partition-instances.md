@@ -6,12 +6,12 @@ This page covers the following topics:
 
 ## Creating a partition instance
 
-> _Associated API reference:_ [`pll_create_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_create_partition)
+> _Associated API reference:_ [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create)
 
 The function call for creating a partition is
 
 ```C
-pll_partition_t * pll_create_partition(int tips, 
+pll_partition_t * pll_partition_create(int tips, 
                                        int clv_buffers, 
                                        int states, 
                                        int sites,
@@ -25,10 +25,10 @@ pll_partition_t * pll_create_partition(int tips,
 
 ## Destroying a partition instance
 
-> _Associated API reference:_ [`pll_destroy_partition()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_destroy_partition)
+> _Associated API reference:_ [`pll_partition_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_destroy)
 
 The function call for destroying a partition is
 
 ```C
-int pll_destroy_partition(pll_partition_t * partition);
+void pll_partition_destroy(pll_partition_t * partition);
 ```
