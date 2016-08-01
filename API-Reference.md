@@ -182,6 +182,214 @@ void pll_update_prob_matrices(pll_partition_t * partition,
 
 Computes a list of `count` transition probability matrices. Array `matrix_indices` indicates the indices of the transition probability matrices to be computed, and `branch_lengths` the respective branch lengths. Therefore, the matrix with index `matrix_indices[i]` is computed using branch length `branch_length[i]` and is stored in `partition->pmatrix[matrix_indices[i]]`. Note that all `partition->rate_cats` matrices are computed for each of the `count` matrices, and are stored consecutively in memory.
 
+##### `pll_update_partials()`
+
+```C
+```
+
+##### `pll_compute_root_loglikelihood()`
+
+```C
+```
+
+##### `pll_compute_edge_loglikelihood()`
+
+```C
+```
+
+##### `pll_fasta_open()`
+
+```C
+```
+
+##### `pll_fasta_getnext()`
+
+```C
+```
+
+##### `pll_fasta_close()`
+
+```C
+```
+
+##### `pll_fasta_rewind()`
+
+```C
+```
+
+##### `pll_fasta_getfilesize()`
+
+```C
+```
+
+##### `pll_fasta_getfilepos()`
+
+```C
+```
+
+##### `pll_utree_parse_newick()`
+
+```C
+pll_utree_t * pll_utree_parse_newick(const char * filename,
+                                     unsigned int * tip_count);
+```
+
+##### `pll_utree_destroy()`
+
+```C
+void pll_utree_destroy(pll_utree_t * root);
+```
+
+##### `pll_utree_show_ascii()`
+
+```C
+void pll_utree_show_ascii(pll_utree_t * tree, int options);
+```
+
+##### `pll_utree_export_newick()`
+
+```C
+char * pll_utree_export_newick(pll_utree_t * root);
+```
+
+##### `pll_utree_traverse()`
+
+```C
+int pll_utree_traverse(pll_utree_t * root,
+                       int (*cbtrav)(pll_utree_t *),
+                       pll_utree_t ** outbuffer,
+                       unsigned int * trav_size);
+```
+
+##### `pll_utree_query_tipnodes()`
+
+```C
+unsigned int pll_utree_query_tipnodes(pll_utree_t * root,
+                                      pll_utree_t ** node_list);
+```
+
+##### `pll_utree_query_innernodes()`
+
+```C
+unsigned int pll_utree_query_innernodes(pll_utree_t * root,
+                                        pll_utree_t ** node_list);
+```
+
+##### `pll_utree_create_operations()`
+
+```C
+void pll_utree_create_operations(pll_utree_t ** trav_buffer,
+                                 unsigned int trav_buffer_size,
+                                 double * branches,
+                                 unsigned int * pmatrix_indices,
+                                 pll_operation_t * ops,
+                                 unsigned int * matrix_count,
+                                 unsigned int * ops_count);
+```
+
+##### `pll_rtree_parse_newick()`
+
+```C
+pll_rtree_t * pll_rtree_parse_newick(const char * filename,
+                                     unsigned int * tip_count);
+```
+
+##### `pll_rtree_destroy()`
+
+```C
+void pll_rtree_destroy(pll_rtree_t * root);
+```
+
+##### `pll_rtree_show_ascii()`
+
+```C
+void pll_rtree_show_ascii(pll_rtree_t * tree, int options);
+```
+
+##### `pll_rtree_export_newick()`
+
+```C
+char * pll_rtree_export_newick(pll_rtree_t * root);
+```
+
+##### `pll_rtree_traverse()`
+
+```C
+int pll_rtree_traverse(pll_rtree_t * root,
+                       int (*cbtrav)(pll_rtree_t *),
+                       pll_rtree_t ** outbuffer,
+                       unsigned int * trav_size);
+```
+
+##### `pll_rtree_query_tipnodes()`
+
+```C
+unsigned int pll_rtree_query_tipnodes(pll_rtree_t * root,
+                                      pll_rtree_t ** node_list);
+```
+
+##### `pll_rtree_query_innernodes()`
+
+```C
+unsigned int pll_rtree_query_innernodes(pll_rtree_t * root,
+                                        pll_rtree_t ** node_list);
+```
+
+##### `pll_rtree_create_operations()`
+
+```C
+void pll_rtree_create_operations(pll_rtree_t ** trav_buffer,
+                                 unsigned int trav_buffer_size,
+                                 double * branches,
+                                 unsigned int * pmatrix_indices,
+                                 pll_operation_t * ops,
+                                 unsigned int * matrix_count,
+                                 unsigned int * ops_count);
+```
+
+##### `pll_compute_gamma_cats()`
+
+```C
+int pll_compute_gamma_cats(double alpha,
+                           unsigned int categories,
+                           double * output_rates);
+```
+
+##### `pll_show_pmatrix()`
+
+```C
+void pll_show_pmatrix(pll_partition_t * partition,
+                      unsigned int index,
+                      unsigned int float_precision);
+```
+
+##### `pll_show_clv()`
+
+```C
+void pll_show_clv(pll_partition_t * partition,
+                  unsigned int clv_index,
+                  int scaler_index,
+                  unsigned int float_precision);
+```
+
+##### `pll_dlist_append()`
+
+```C
+int pll_dlist_append(pll_dlist_t ** dlist, void * data);
+```
+
+##### `pll_dlist_prepend()`
+
+```C
+int pll_dlist_prepend(pll_dlist_t ** dlist, void * data);
+```
+
+##### `pll_dlist_remove()`
+
+```C
+int pll_dlist_remove(pll_dlist_t ** dlist, void * data);
+```
+
 ##### `pll_utree_query_tipnodes()`
 
 ```C
