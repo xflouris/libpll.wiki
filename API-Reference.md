@@ -27,17 +27,17 @@
 * `pll_fasta_getfilepos()`
 
 ### Unrooted tree parsing and manipulation
-* `pll_utree_parse_newick()`
-* `pll_utree_destroy()`
-* `pll_utree_show_ascii()`
-* `pll_utree_export_newick()`
-* `pll_utree_traverse()`
-* `pll_utree_query_tipnodes()`
-* `pll_utree_query_innernodes()`
-* `pll_utree_create_operations()`
-* `pll_utree_clone()`
-* `pll_utree_reset_template_indices()`
-* `pll_utree_check_integrity()`
+* [`pll_utree_parse_newick()`
+* [`pll_utree_destroy()`
+* [`pll_utree_show_ascii()`
+* [`pll_utree_export_newick()`
+* [`pll_utree_traverse()`
+* [`pll_utree_query_tipnodes()`
+* [`pll_utree_query_innernodes()`
+* [`pll_utree_create_operations()`
+* [`pll_utree_clone()`
+* [`pll_utree_reset_template_indices()`
+* [`pll_utree_check_integrity()`
 
 ### Rooted tree parsing and manipulation
 * `pll_rtree_parse_newick()`
