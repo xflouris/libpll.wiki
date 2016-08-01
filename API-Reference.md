@@ -14,7 +14,7 @@
 
 ### Likelihood computation
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
-* [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials()
+* [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials)
 * [`pll_compute_root_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_root_loglikelihood)
 * [`pll_compute_edge_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_edge_loglikelihood)
 
