@@ -9,8 +9,8 @@
 * [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_frequencies)
 * [`pll_set_pattern_weights()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_pattern_weights)
 * [`pll_set_category_rates()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_category_rates)
-* `pll_update_invariant_sites()`
-* `pll_update_invariant_sites_proportion()`
+* [`pll_update_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites)
+* [`pll_update_invariant_sites_proportion()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites_proportion)
 
 ### Likelihood computation
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
@@ -153,6 +153,22 @@ void pll_set_category_rates(pll_partition_t * partition,
                             const double * rates);
 ```
 Sets the rate categories for the `partition` instance. The function reads and copies the first `partition->rate_cats` elements of `rates` into `partition->rates`.
+
+##### `pll_update_invariant_sites()`
+
+```C
+int pll_update_invariant_sites(pll_partition_t * partition);
+```
+Updates the invariant sites array, `partition->invariant`, according to the sequences in the partition. This function is implicitly called when `pll_update_invariant_sites_proportion` is called with a value greater than zero, but it must be explicitly called by the client code if the sequences change.
+
+##### `pll_update_invariant_sites_proportion()`
+
+```C
+int pll_update_invariant_sites_proportion(pll_partition_t * partition,
+                                          unsigned int params_index,
+                                          double prop_invar);
+```
+Updates the proportion of invariant sites, `partition->prop_invar` for a certain set of parameters.
 
 ##### `pll_update_prob_matrices()`
 
