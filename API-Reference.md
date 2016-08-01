@@ -23,6 +23,11 @@
 * [`pll_update_sumtable()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_sumtable)
 * [`pll_compute_likelihood_derivatives()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_likelihood_derivatives)
 
+### Ascertainment bias correction
+
+* [`pll_set_asc_bias_type()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_asc_bias_type)
+* [`pll_set_asc_state_weights()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_asc_state_weights)
+
 ### Alignment parsing
 * [`pll_fasta_open()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_open)
 * [`pll_fasta_getnext()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_getnext)
@@ -232,6 +237,7 @@ int pll_update_sumtable(pll_partition_t * partition,
                            const unsigned int * params_indices,
                            double *sumtable);
 ```
+
 ##### `pll_compute_likelihood_derivatives()`
 
 ```C
@@ -243,6 +249,32 @@ int pll_compute_likelihood_derivatives(pll_partition_t * partition,
                                        const double * sumtable,
                                        double * d_f,
                                        double * dd_f);
+```
+
+##### `pll_set_asc_bias_type()`
+
+```C
+int pll_set_asc_bias_type(pll_partition_t * partition,
+                          int asc_bias_type);
+```
+
+Set the ascertainment bias correction type to one of the following:
+
+```
+PLL_ATTRIB_ASC_BIAS_LEWIS
+PLL_ATTRIB_ASC_BIAS_FELSENSTEIN
+PLL_ATTRIB_ASC_BIAS_STAMATAKIS
+```
+
+Partition must have been created with `PLL_ATTRIB_ASC_BIAS_MASK` flag active. Otherwise, this function returns an error. Check the [Ascertainment Bias Correction](https://github.com/xflouris/libpll/wiki/Ascertainment-bias-correction) section for more details.
+
+##### `pll_set_asc_state_weights()`
+
+Set the number of invariant sites for each of the states when ascertainment bias correction is active. Check the [Ascertainment Bias Correction](Ascertainment-bias-correction) section for more details.
+
+```C
+void pll_set_asc_state_weights(pll_partition_t * partition,
+                               const unsigned int * state_weights);
 ```
 
 ##### `pll_fasta_open()`
