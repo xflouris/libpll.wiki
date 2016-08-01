@@ -35,6 +35,9 @@
 * `pll_utree_query_tipnodes()`
 * `pll_utree_query_innernodes()`
 * `pll_utree_create_operations()`
+* `pll_utree_clone()`
+* `pll_utree_reset_template_indices()`
+* `pll_utree_check_integrity()`
 
 ### Rooted tree parsing and manipulation
 * `pll_rtree_parse_newick()`
@@ -287,6 +290,32 @@ void pll_utree_create_operations(pll_utree_t ** trav_buffer,
                                  unsigned int * ops_count);
 ```
 
+##### `pll_utree_clone()`
+
+```C
+pll_utree_t * pll_utree_clone(pll_utree_t * root);
+```
+
+##### `pll_utree_reset_template_indices()`
+
+```C
+void pll_utree_reset_template_indices(pll_utree_t * node,
+                                      unsigned int tip_count);
+```
+
+##### `pll_utree_every()`
+
+```C
+int pll_utree_every(pll_utree_t * node,
+                    int (*cb)(pll_utree_t *));
+```
+
+##### `pll_utree_check_integrity()`
+
+```C
+int pll_utree_check_integrity(pll_utree_t * root);
+```
+
 ##### `pll_rtree_parse_newick()`
 
 ```C
@@ -345,6 +374,12 @@ void pll_rtree_create_operations(pll_rtree_t ** trav_buffer,
                                  pll_operation_t * ops,
                                  unsigned int * matrix_count,
                                  unsigned int * ops_count);
+```
+
+##### `pll_utree_t * pll_rtree_unroot()`
+
+```C
+pll_utree_t * pll_rtree_unroot(pll_rtree_t * root);
 ```
 
 ##### `pll_compute_gamma_cats()`
