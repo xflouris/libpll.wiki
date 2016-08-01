@@ -49,6 +49,9 @@
 * [`pll_utree_reset_template_indices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_reset_template_indices)
 * [`pll_utree_check_integrity()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_check_integrity)
 * [`pll_utree_every()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_every)
+* [`pll_utree_spr()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_spr)
+* [`pll_utree_nni()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_nni)
+* [`pll_utree_rollback()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_utree_rollback)
 
 ### Rooted tree parsing and manipulation
 * [`pll_rtree_parse_newick()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_rtree_parse_newick)
@@ -405,6 +408,38 @@ int pll_utree_every(pll_utree_t * node,
 
 ```C
 int pll_utree_check_integrity(pll_utree_t * root);
+```
+
+PLL_EXPORT int pll_utree_spr(pll_utree_t * p,
+                             pll_utree_t * r,
+                             pll_utree_rb_t * rb,
+                             double * branch_lengths,
+                             unsigned int * matrix_indices);
+
+##### `pll_utree_spr()`
+
+```C
+int pll_utree_spr_safe(pll_utree_t * p,
+                       pll_utree_t * r,
+                       pll_utree_rb_t * rb,
+                       double * branch_lengths,
+                       unsigned int * matrix_indices);
+```
+
+##### `pll_utree_nni()`
+
+```C
+int pll_utree_nni(pll_utree_t * p,
+                  int type,
+                  pll_utree_rb_t * rb);
+```
+
+##### `pll_utree_rollback()`
+
+```C
+int pll_utree_rollback(pll_utree_rb_t * rollback,
+                       double * branch_lengths,
+                       unsigned int * matrix_indices);
 ```
 
 ##### `pll_rtree_parse_newick()`
