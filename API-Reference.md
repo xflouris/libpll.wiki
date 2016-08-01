@@ -704,3 +704,31 @@ typedef struct pll_rtree
   void * data;
 } pll_rtree_t;
 ```
+
+##### `pll_utree_rb_t`
+
+```C
+typedef struct pll_utree_rb_s
+{
+  int move_type;
+  union
+  {
+    struct
+    {
+      pll_utree_t * p;
+      pll_utree_t * r;
+      pll_utree_t * rb;
+      pll_utree_t * pnb;
+      pll_utree_t * pnnb;
+      double r_len;
+      double pnb_len;
+      double pnnb_len;
+    } spr;
+    struct
+    {
+      pll_utree_t * p;
+      int nni_type;
+    } nni;
+  };
+} pll_utree_rb_t;
+```
