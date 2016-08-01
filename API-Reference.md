@@ -238,6 +238,10 @@ int pll_update_sumtable(pll_partition_t * partition,
                            double *sumtable);
 ```
 
+Updates the `sumtable` (required for computing the [[likelihood derivatives]]) at the specified branch. 
+* `sumtable` must be allocated beforehand for `partition->sites` x `partition->rates` x `partition->states_padded` x `sizeof(double)`.
+* Partial likelihoods at `parent_clv_index` and `child_clv_index` must be updated.
+
 ##### `pll_compute_likelihood_derivatives()`
 
 ```C
@@ -251,6 +255,7 @@ int pll_compute_likelihood_derivatives(pll_partition_t * partition,
                                        double * dd_f);
 ```
 
+Computes the first and second [[likelihood derivatives]]
 ##### `pll_set_asc_bias_type()`
 
 ```C
