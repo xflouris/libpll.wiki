@@ -258,7 +258,7 @@ int pll_set_asc_bias_type(pll_partition_t * partition,
                           int asc_bias_type);
 ```
 
-Set the ascertainment bias correction type to one of the following:
+Set the [[ascertainment bias correction]] type to one of the following:
 
 ```
 PLL_ATTRIB_ASC_BIAS_LEWIS
@@ -266,11 +266,11 @@ PLL_ATTRIB_ASC_BIAS_FELSENSTEIN
 PLL_ATTRIB_ASC_BIAS_STAMATAKIS
 ```
 
-Partition must have been created with `PLL_ATTRIB_ASC_BIAS_MASK` flag active. Otherwise, this function returns an error. Check the [[Ascertainment Bias Correction]] section for more details.
+Partition must have been created with `PLL_ATTRIB_ASC_BIAS_MASK` flag active. Otherwise, this function returns an error.
 
 ##### `pll_set_asc_state_weights()`
 
-Set the number of invariant sites for each of the states when ascertainment bias correction is active. Check the [Ascertainment Bias Correction](Ascertainment-bias-correction) section for more details.
+Set the number of invariant sites for each of the states when [[ascertainment bias correction]] is active.
 
 ```C
 void pll_set_asc_state_weights(pll_partition_t * partition,
