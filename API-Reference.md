@@ -18,6 +18,11 @@
 * [`pll_compute_root_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_root_loglikelihood)
 * [`pll_compute_edge_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_edge_loglikelihood)
 
+### Likelihood derivatives
+
+* [`pll_update_sumtable()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_sumtable)
+* [`pll_compute_likelihood_derivatives()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_likelihood_derivatives)
+
 ### Alignment parsing
 * [`pll_fasta_open()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_open)
 * [`pll_fasta_getnext()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_fasta_getnext)
