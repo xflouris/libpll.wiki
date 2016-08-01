@@ -531,28 +531,48 @@ Allocates and returns an array `tips` elements long of aliases to the tip labels
 ```C
 typedef struct
 {  
-  int tips;
-  int clv_buffers;
-  int states;
-  int sites;
-  int rate_matrices;
-  int prob_matrices;
-  int rate_cats;
-  int scale_buffers;
-  int attributes;
+  unsigned int tips;
+  unsigned int clv_buffers;
+  unsigned int states;
+  unsigned int sites;
+  unsigned int pattern_weight_sum;
+  unsigned int rate_matrices;
+  unsigned int prob_matrices;
+  unsigned int rate_cats;
+  unsigned int scale_buffers;
+  unsigned int attributes;
+
+  const unsigned int * map;
+
+  /* vectorization options */
   size_t alignment;
+  unsigned int states_padded;
+
   double ** clv;
   double ** pmatrix;
   double * rates;
+  double * rate_weights;
   double ** subst_params;
-  double * scale_buffer;
+  unsigned int ** scale_buffer;
   double ** frequencies;
   double * prop_invar;
   int * invariant;
+  unsigned int * pattern_weight;
+
   int * eigen_decomp_valid;
   double ** eigenvecs;
   double ** inv_eigenvecs;
   double ** eigenvals;
+
+  /* tip-tip precomputation data */
+  unsigned int maxstates;
+  unsigned char ** tipchar;
+  unsigned char * charmap;
+  double * ttlookup;
+  unsigned int * tipmap;
+
+  /* ascertainment bias correction */
+  int asc_bias_alloc;
 } pll_partition_t;
 ```
 
@@ -562,35 +582,49 @@ typedef struct
 | `clv_buffers`   | Number of extra CLV arrays to allocate (typically for inner nodes) |
 | `states`        | Number of states for the data in this partition will have (typically 4 for nucleotide, 20 for aminoacid) |
 | `sites`         | Number of sites that this partition will hold (length of alignment) |
+| `pattern_weight_sum | Sum of pattern weights (`pattern_weights` vector) |
 | `rate_matrices` | Number of different substitution matrices that can be used simultaneously |
 | `prob_matrices` | Number of probability matrices to create. Each entry will hold `rate_cats`  matrices. Each matrix has size `states` x `states` |
 | `rate_cats`     | Number of rate categories |
 | `scale_buffers` | Number of scale buffers to allocate (not yet implemented) |
 | `attributes`    | Hardware acceleration options (not yet implemented) | 
+| `map`           | TODO |
 | `alignment`     | The address of allocated memory for CLVs/matrices will always be a multiple of `alignment` (`libpll` inner use) |
+| `states_padded` | Number of states padded according to the vectorization |
 | `clv`           | Array of conditional likelihood vectors for tips and inner nodes. The array has exactly `tips + clv_buffers` CLVs. Each CLV has `sites x states x rate_cats` elements of size `double` |
 | `pmatrix`       | Array of exactly `prob_matrices` probability matrix arrays. Each probability matrix array is of size `states x states x rate_cats` elements of size `double` |
 | `rates`         | Array of `rate_matrices` rate arrays. Each rate array is of size `rate_cats` elements of size `double` |
+| `rate_weights`  | Weight of each rate category, summing to 1. For regular discrete gamma rates heterogeneity, the weights are equal |
 | `subst_params`  | Array of `rate_matrices` substitution rate arrays. Each substitution rate array holds exactly `(states x states - states) / 2` substitution rates |
 | `scale_buffer`  | Array of scale buffers (not yet implemented) |
 | `frequencies`   | Array of `rate_matrices` arrays of base frequencies. Each array contains exactly `states` elements of size `double` |
 | `prop_invar`    | Array of `rate_matrices` proportions of invariant/invariable sites of size `double` |
 | `invariant`     | Array of size `sites` where _i_-th element indicates whether _i_-th site is invariant. If it is invariant it is set to the index of frequency array that the character of the site is represented by. Otherewise, it is set to -1 |
+| `pattern_weight` | Weight of each pattern |
 | `eigen_decomp_valid` | indicates whether the eigen decomposition is cached and valid. If it is, then `eigen_decomp_valid` is set to 1, 0 otherwise |
 | `eigenvecs`      | Array of `rate_matrices` linearized arrays of eigen vectors. Entry _i_ contains the eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
 | `inv_eigenvecs`  | Array of `rate_matrices` linearized arrays of inverse eigen vectors. Entry _i_ contains the inverse eigenvectors (in linearized form) of the _i_-th instantaneous substitution matrix and is of size `states x states` |
-|`eigenvals`  | Array of `rate_matrices` arrays of eigen values. Entry _i_ contains the eigenvalues of the _i_-th instantaneous substitution matrix and is of size `states` |
+| `eigenvals`  | Array of `rate_matrices` arrays of eigen values. Entry _i_ contains the eigenvalues of the _i_-th instantaneous substitution matrix and is of size `states` |
+| `maxstates`  | TODO |
+| `tipchars`   | TODO |
+| `charmap`    | TODO |
+| `ttlookup`   | TODO |
+| `tipmap`     | TODO |
+| `asc_bias_alloc` | Flag to determine whether the partition has been allocated with support for ascertainment bias correction |
 
 ##### `pll_operation_t`
 
 ```C
 typedef struct
 {  
-  int parent_clv_index;
-  int child1_clv_index;
-  int child1_matrix_index;
-  int child2_clv_index;
-  int child2_matrix_index;
+  unsigned int parent_clv_index;
+  int parent_scaler_index;
+  unsigned int child1_clv_index;
+  unsigned int child1_matrix_index;
+  int child1_scaler_index;
+  unsigned int child2_clv_index;
+  unsigned int child2_matrix_index;
+  int child2_scaler_index;
 } pll_operation_t;
 ```
 
@@ -604,6 +638,20 @@ typedef struct pll_dlist
   void * data;
 } pll_dlist_t;
 ```
+
+##### `pll_msa_t`
+
+```C
+typedef struct pll_msa_s
+{
+  int count;
+  int length;
+
+  char ** sequence;
+  char ** label;
+} pll_msa_t;
+```
+
 ##### `pll_fasta_t`
 
 ```C
@@ -627,9 +675,32 @@ typedef struct tree_noderec
 {  
   char * label;
   double length;
+  unsigned int node_index;
+  unsigned int clv_index;
+  int scaler_index;
+  unsigned int pmatrix_index;
   struct tree_noderec * next;
   struct tree_noderec * back;
    
   void * data;
 } pll_utree_t;
+```
+
+##### `pll_rtree_t
+
+```C
+typedef struct pll_rtree
+{
+  char * label;
+  double length;
+  unsigned int node_index;
+  unsigned int clv_index;
+  int scaler_index;
+  unsigned int pmatrix_index;
+  struct pll_rtree * left;
+  struct pll_rtree * right;
+  struct pll_rtree * parent;
+
+  void * data;
+} pll_rtree_t;
 ```
