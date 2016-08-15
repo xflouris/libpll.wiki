@@ -129,7 +129,7 @@ void pll_set_tip_clv(pll_partition_t * partition,
                      const double * clv);
 ```
 
-Set the tip CLV with index `tip_index` of partition instance `partition`, given the already computed CLV `clv`. For an example see [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually).
+Set the tip CLV with index `tip_index` of instance `partition`, to the contents of the array `clv`. For an example see [Setting CLV vectors manually](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-manually). Note, this function **cannot** be used in conjuction with the `PLL_ATTRIB_PATTERN_TIP` (see [Partition Attributes](https://github.com/xflouris/libpll/wiki/Partition-Attributes)).
 
 ##### `pll_set_subst_params()`
 
