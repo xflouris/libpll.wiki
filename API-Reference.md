@@ -139,7 +139,7 @@ void pll_set_subst_params(pll_partition_t * partition,
                           double * params);
 ```
 
-Set the substitution parameters of substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the elements of the upper triangle (above the main diagonal) of the rate matrix.
+Set the parameters for substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_, as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. Array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the upper triangle elements (above the main diagonal) of the rate matrix.
 
 ##### `pll_set_frequencies()`
 
@@ -149,7 +149,7 @@ void pll_set_frequencies(pll_partition_t * partition,
                          double * frequencies);
 ```
 
-Sets the base frequencies of the substitution the model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_ as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array `frequencies` of base frequencies is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set depending on the provided map.
+Sets the base frequencies for the substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_, as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array of base frequencies (`frequencies`) is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set by adjusting the provided map.
 
 ##### `pll_set_pattern_weights()`
 
