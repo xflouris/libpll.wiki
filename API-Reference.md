@@ -119,7 +119,7 @@ int pll_set_tip_states(pll_partition_t * partition,
                        const char * sequence);
 ```
 
-Set the tip CLV with index `tip_index` of partition instance `partition`, given the sequence `sequence` and the conversion map `map`. For an example see [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps).
+Set the tip CLV (or tip character array) with index `tip_index` of instance `partition`, according to the character sequence `sequence` and the conversion table `map`, which translates (maps) characters to states. For an example see [Setting CLV vectors at tips from sequences and maps](https://github.com/xflouris/libpll/wiki/Setting-model-parameters#setting-clv-vectors-at-tips-from-sequences-and-maps).
 
 ##### `pll_set_tip_clv()`
 
