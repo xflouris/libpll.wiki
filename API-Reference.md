@@ -165,14 +165,14 @@ Sets the vector of pattern weights (`pattern_weights`) for `partition`. The func
 void pll_set_category_rates(pll_partition_t * partition,
                             const double * rates);
 ```
-Sets the rate categories for the `partition` instance. The function reads and copies the first `partition->rate_cats` elements of `rates` into `partition->rates`.
+Sets the rate categories for `partition`. The function reads and copies the first `partition->rate_cats` elements of array `rates` into `partition->rates`.
 
 ##### `pll_update_invariant_sites()`
 
 ```C
 int pll_update_invariant_sites(pll_partition_t * partition);
 ```
-Updates the invariant sites array, `partition->invariant`, according to the sequences in the partition. This function is implicitly called when `pll_update_invariant_sites_proportion` is called with a value greater than zero, but it must be explicitly called by the client code if the sequences change.
+Updates the invariant sites array `partition->invariant`, according to the sequences in the partition. This function is implicitly called by `pll_update_invariant_sites_proportion` when the specified proportion of invariant sites is greater than zero, but it must be explicitly called by the client code if the sequences change.
 
 ##### `pll_update_invariant_sites_proportion()`
 
