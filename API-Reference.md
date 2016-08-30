@@ -188,13 +188,14 @@ must be done explicitly for example with a call to [`pll_update_prob_matrices()`
 
 ```C
 void pll_update_prob_matrices(pll_partition_t * partition,
-                              int params_index,
+                              int * params_indices,
                               int * matrix_indices,
                               double * branch_lengths,
                               int count);
 ```
 
-Computes a list of `count` transition probability matrices. Array `matrix_indices` indicates the indices of the transition probability matrices to be computed, and `branch_lengths` the respective branch lengths. Therefore, the matrix with index `matrix_indices[i]` is computed using branch length `branch_length[i]` and is stored in `partition->pmatrix[matrix_indices[i]]`. Note that all `partition->rate_cats` matrices are computed for each of the `count` matrices, and are stored consecutively in memory.
+Computes the transition probability matrices specified by the `count` indices in `matrix_indices`, for all rate categories. A matrix with index `matrix_indices[i]` will be computed using the branch length `branch_lengths[i]`. To compute the matrix for rate category *j*, the function uses the rate matrix with index `params_indices[j]`. Matrices
+are stored in `partition->pmatrix[matrix_indices[i]]`. Note that, each such entry holds the matrices for all rate categories, stored consecutively in memory.
 
 ##### `pll_update_partials()`
 
