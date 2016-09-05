@@ -537,6 +537,8 @@ void pll_show_pmatrix(pll_partition_t * partition,
                       unsigned int float_precision);
 ```
 
+Prints the transition probability matrices for each rate category of `partition` associated with `index` to standard output. The floating point precision is dictated by `float_precision`.
+
 ##### `pll_show_clv()`
 
 ```C
