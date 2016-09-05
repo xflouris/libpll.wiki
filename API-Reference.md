@@ -200,6 +200,17 @@ void pll_update_prob_matrices(pll_partition_t * partition,
 Computes the transition probability matrices specified by the `count` indices in `matrix_indices`, for all rate categories. A matrix with index `matrix_indices[i]` will be computed using the branch length `branch_lengths[i]`. To compute the matrix for rate category *j*, the function uses the rate matrix with index `params_indices[j]`. Matrices
 are stored in `partition->pmatrix[matrix_indices[i]]`. Note that, each such entry holds the matrices for all rate categories, stored consecutively in memory.
 
+
+##### `pll_show_pmatrix()`
+
+```C
+void pll_show_pmatrix(pll_partition_t * partition,
+                      unsigned int index,
+                      unsigned int float_precision);
+```
+
+Prints the transition probability matrices for each rate category of `partition` associated with `index` to standard output. The floating point precision is dictated by `float_precision`.
+
 ##### `pll_update_eigen()`
 
 ```C
@@ -528,16 +539,6 @@ int pll_compute_gamma_cats(double alpha,
                            unsigned int categories,
                            double * output_rates);
 ```
-
-##### `pll_show_pmatrix()`
-
-```C
-void pll_show_pmatrix(pll_partition_t * partition,
-                      unsigned int index,
-                      unsigned int float_precision);
-```
-
-Prints the transition probability matrices for each rate category of `partition` associated with `index` to standard output. The floating point precision is dictated by `float_precision`.
 
 ##### `pll_show_clv()`
 
