@@ -271,7 +271,7 @@ double pll_compute_edge_loglikelihood(pll_partition_t * partition,
                                       const unsigned int * freqs_index,
                                       double * persite_lnl);
 ```
-Evaluates the log-likelihood of an unrooted tree, by providing the conditional probabilities vectors (partials) for two nodes that share an edge  with indices `parent_clv_index` resp. `child_clv_index`, scale buffers with indices `parent_scaler_index` resp. `child_clv_index` (or `PLL_SCALE_BUFFER_NONE`), the transition probability matrix with index `matrix_index` and base frequencies arrays with indices `freqs_index` (one per rate category). If `persite_lnl` is not `NULL`, then it must be large enough to hold `partition->sites` double-precision values, and will be filled with the per-site log-likelihoods.
+Evaluates the log-likelihood of an unrooted tree, by providing the conditional probability vectors (partials) for two nodes that share an edge  with indices `parent_clv_index` resp. `child_clv_index`, scale buffers with indices `parent_scaler_index` resp. `child_clv_index` (or `PLL_SCALE_BUFFER_NONE`), the transition probability matrix with index `matrix_index` and base frequencies arrays with indices `freqs_index` (one per rate category). If `persite_lnl` is not `NULL`, then it must be large enough to hold `partition->sites` double-precision values, and will be filled with the per-site log-likelihoods.
 
 ##### `pll_update_sumtable()`
 
