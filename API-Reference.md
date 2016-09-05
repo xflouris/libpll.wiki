@@ -16,6 +16,9 @@
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
 * [`pll_update_eigen()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_eigen)
 
+### Invariant sites
+* [`pll_count_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_count_invariant_sites)
+
 ### Likelihood computation
 * [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials)
 * [`pll_compute_root_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_root_loglikelihood)
@@ -219,6 +222,16 @@ void pll_update_eigen(pll_partition_t * partition,
 ```
 
 Updates the eigenvectors (`partition->eigenvecs[params_index]`), inverse eigenvectors (`partition->eigenvecs[params_index]`), and eigenvalues (`partition->eigenvals[params_index]`) using the substitution parameters (`partition->subst_params[params_index]`) and base frequencies (`partition->frequencies[params_index]`) specified by `params_index`.
+
+##### `pll_count_invariant_sites()`
+
+```C
+void pll_count_invariant_sites(pll_partition_t * partition,
+                               unsigned int * state_inv_count);
+```
+
+Returns the number of invariant sites in the sequence alignment from `partition`. The array `state_inv_count`
+must be of size `partition->states` and is filled such that entry i contains the count of invariant sites for state i.
 
 ##### `pll_update_partials()`
 
