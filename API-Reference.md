@@ -2,7 +2,7 @@
 * [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create)
 * [`pll_partition_destroy()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_destroy)
 
-### Setting partition parameters
+### Partition parameters setup
 * [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_tip_states)
 * [`pll_set_tip_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_tip_clv)
 * [`pll_set_subst_params()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_subst_params)
@@ -12,8 +12,11 @@
 * [`pll_update_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites)
 * [`pll_update_invariant_sites_proportion()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites_proportion)
 
-### Likelihood computation
+### Transition probability matrices
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
+* [`pll_update_eigen()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_eigen)
+
+### Likelihood computation
 * [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials)
 * [`pll_compute_root_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_root_loglikelihood)
 * [`pll_compute_edge_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_edge_loglikelihood)
@@ -196,6 +199,15 @@ void pll_update_prob_matrices(pll_partition_t * partition,
 
 Computes the transition probability matrices specified by the `count` indices in `matrix_indices`, for all rate categories. A matrix with index `matrix_indices[i]` will be computed using the branch length `branch_lengths[i]`. To compute the matrix for rate category *j*, the function uses the rate matrix with index `params_indices[j]`. Matrices
 are stored in `partition->pmatrix[matrix_indices[i]]`. Note that, each such entry holds the matrices for all rate categories, stored consecutively in memory.
+
+##### `pll_update_eigen()`
+
+```C
+void pll_update_eigen(pll_partition_t * partition,
+                      unsigned int params_index);
+```
+
+Updates the eigenvectors (`partition->eigenvecs[params_index]`), inverse eigenvectors (`partition->eigenvecs[params_index]`), and eigenvalues (`partition->eigenvals[params_index]`) using the substitution parameters (`partition->subst_params[params_index]`) and base frequencies (`partition->frequencies[params_index]`) specified by `params_index`.
 
 ##### `pll_update_partials()`
 
