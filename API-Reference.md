@@ -241,6 +241,8 @@ void pll_update_partials(pll_partition_t * partition,
                          unsigned int count);
 ```
 
+Updates the `count` conditional probability vectors (CPV) defined by the entries of `operations`, in the order they appear in the array. Each `operations` entry describes one CPV from `partition`. See also [pll_operation_t](https://github.com/xflouris/libpll/wiki/API-Reference#pll_operation_t).
+
 ##### `pll_compute_root_loglikelihood()`
 
 ```C
