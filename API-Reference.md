@@ -20,8 +20,12 @@
 * [`pll_update_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites)
 * [`pll_update_invariant_sites_proportion()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites_proportion)
 
-### Likelihood computation
+### Conditional probability vectors
 * [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials)
+* [`pll_show_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_clv)
+
+### Likelihood computation
+
 * [`pll_compute_root_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_root_loglikelihood)
 * [`pll_compute_edge_loglikelihood()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_edge_loglikelihood)
 
@@ -73,7 +77,6 @@
 
 ### Auxiliary functions
 * [`pll_compute_gamma_cats()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_gamma_cats)
-* [`pll_show_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_clv)
 * [`pll_dlist_append()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_append)
 * [`pll_dlist_prepend()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_prepend)
 * [`pll_dlist_remove()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_remove)
@@ -563,6 +566,8 @@ void pll_show_clv(pll_partition_t * partition,
                   int scaler_index,
                   unsigned int float_precision);
 ```
+
+Prints to standard output the conditional probability vector for index `clv_index` from `partition`, using the scale buffer with index `scaler_index`. If no scale buffer was used, then `scaler_index` must be passed the value `PLL_SCALE_BUFFER_NONE`. The floating precision (number of digits after decimal point) is dictated by `float_precision`. The output contains brackets, curly braces and round brackets to separate the values as sites, rate categories and states related, respectively. 
 
 ##### `pll_dlist_append()`
 
