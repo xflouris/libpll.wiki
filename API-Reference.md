@@ -87,15 +87,15 @@
 ##### `pll_partition_create()`
 
 ```C
-pll_partition_t * pll_partition_create(int tips, 
-                                       int clv_buffers, 
-                                       int states, 
-                                       int sites,
-                                       int rate_matrices, 
-                                       int prob_matrices, 
-                                       int rate_cats, 
-                                       int scale_buffers, 
-                                       int attributes);
+pll_partition_t * pll_partition_create(unsigned int tips, 
+                                       unsigned int clv_buffers, 
+                                       unsigned int states, 
+                                       unsigned int sites,
+                                       unsigned int rate_matrices, 
+                                       unsigned int prob_matrices, 
+                                       unsigned int rate_cats, 
+                                       unsigned int scale_buffers, 
+                                       unsigned int attributes);
 ```
 
 Creates a partition with either `tips` character arrays *or* `tips` CLV arrays (depending on `attributes`, see [Partition Attributes](https://github.com/xflouris/libpll/wiki/Partition-Attributes)), and, additionally, `clv_buffers` CLV vectors, for storing conditional probabilities at inner nodes. The partition structure is constructed for `states` number of states (e.g. 4 for nucleotide and 20 for amino-acid data) and sufficient space is allocated to host an alignment of size `sites*tips`. The number of rate matrices that can be used is given by `rate_matrices`. Additionally, the function allocates space for hosting `rate_matrices` arrays of substitution parameters, frequencies, and auxiliary eigen-decomposition arrays (transparent to the user). The parameter `prob_matrices` dictates the number of probability matrices for which space will be allocated. This parameter is typically set to the number of branches the tree has (e.g., _2n-3_ for unrooted and _2n-2_ for rooted, where _n_ is the number of tips/leaves). `libpll` will automatically create space for `prob_matrices*rate_cats`, where `rate_cats` is the number of different rate categories. The array of probability matrices is indexed from _0_ to `prob_matrices`_-1_. Each matrix entry consists of sufficient space to accommodate `rate_cats` matrices, which are stored consecutively in memory. Note that `libpll` **will not** allocate space for the different substitution matrices specified by `rate_matrices`. The user must indicate that to `libpll` by multiplying `prob_matrices` with the corresponding factor. Finally, `scale_buffers` sets the number of scaling buffers to be allocated, and `attributes` states the hardware acceleration options to be used (see [Partition Attributes](https://github.com/xflouris/libpll/wiki/Partition-Attributes)). The function returns a pointer to the allocated `pll_partition_t` structure.
