@@ -256,6 +256,9 @@ double pll_compute_root_loglikelihood(pll_partition_t * partition,
                                       double * persite_lnl);
 ```
 
+Evaluates the log-likelihood of a rooted tree, for the vector of conditional probabilities (partials) with index `clv_index`, scale buffer with index `scaler_index` (or `PLL_SCALE_BUFFER_NONE`), and base frequencies arrays with
+indices `freqs_index` (one per rate category). If `persite_lnl` is not `NULL`, then it must be large enough to hold `partition->sites` double-precision values, and will be filled with the per-site log-likelihoods.
+
 ##### `pll_compute_edge_loglikelihood()`
 
 ```C
