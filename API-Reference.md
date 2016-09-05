@@ -15,6 +15,7 @@
 ### Transition probability matrices
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
 * [`pll_update_eigen()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_eigen)
+* [`pll_show_pmatrix()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_pmatrix)
 
 ### Invariant sites
 * [`pll_count_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_count_invariant_sites)
@@ -72,7 +73,6 @@
 
 ### Auxiliary functions
 * [`pll_compute_gamma_cats()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_compute_gamma_cats)
-* [`pll_show_pmatrix()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_pmatrix)
 * [`pll_show_clv()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_show_clv)
 * [`pll_dlist_append()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_append)
 * [`pll_dlist_prepend()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_dlist_prepend)
