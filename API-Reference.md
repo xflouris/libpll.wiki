@@ -9,8 +9,6 @@
 * [`pll_set_frequencies()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_frequencies)
 * [`pll_set_pattern_weights()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_pattern_weights)
 * [`pll_set_category_rates()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_set_category_rates)
-* [`pll_update_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites)
-* [`pll_update_invariant_sites_proportion()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites_proportion)
 
 ### Transition probability matrices
 * [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices)
@@ -19,6 +17,8 @@
 
 ### Invariant sites
 * [`pll_count_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_count_invariant_sites)
+* [`pll_update_invariant_sites()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites)
+* [`pll_update_invariant_sites_proportion()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_invariant_sites_proportion)
 
 ### Likelihood computation
 * [`pll_update_partials()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_partials)
