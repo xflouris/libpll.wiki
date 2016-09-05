@@ -114,7 +114,7 @@ Deallocates all data associated with the partition pointed by `partition`.
 
 ```C
 int pll_set_tip_states(pll_partition_t * partition,
-                       int tip_index,
+                       unsigned int tip_index,
                        const unsigned int * map,
                        const char * sequence);
 ```
@@ -125,7 +125,7 @@ Set the tip CLV (or tip character array) with index `tip_index` of instance `par
 
 ```C
 void pll_set_tip_clv(pll_partition_t * partition,
-                     int tip_index,
+                     unsigned int tip_index,
                      const double * clv);
 ```
 
@@ -135,8 +135,8 @@ Set the tip CLV with index `tip_index` of instance `partition`, to the contents 
 
 ```C
 void pll_set_subst_params(pll_partition_t * partition,
-                          int params_index,
-                          double * params);
+                          unsigned int params_index,
+                          const double * params);
 ```
 
 Set the parameters for substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_, as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. Array `params` should contain exactly `(states x states - states) / 2` parameters of type `double`. These values correspond to the upper triangle elements (above the main diagonal) of the rate matrix.
@@ -145,8 +145,8 @@ Set the parameters for substitution model with index `params_index`, where `para
 
 ```C
 void pll_set_frequencies(pll_partition_t * partition,
-                         int params_index,
-                         double * frequencies);
+                         unsigned int params_index,
+                         const double * frequencies);
 ```
 
 Sets the base frequencies for the substitution model with index `params_index`, where `params_index` ranges from _0_ to `rate_matrices`_-1_, as specified in the [`pll_partition_create()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_partition_create) call. The array of base frequencies (`frequencies`) is copied into the instance. The order of bases in the array depends on the encoding used when converting tip sequences to CLV. For example, if the `pll_map_nt` map was used with the [`pll_set_tip_states()`](https://github.com/xflouris/libpll/wiki/API-Reference#void-pll_set_tip_states) function to describe nucleotide data, then the order is `A, C, G, T`. However, this can be arbitrarily set by adjusting the provided map.
@@ -155,7 +155,7 @@ Sets the base frequencies for the substitution model with index `params_index`, 
 
 ```C
 void pll_set_pattern_weights(pll_partition_t * partition,
-                             const int * pattern_weights);
+                             const unsigned int * pattern_weights);
 ```
 Sets the vector of pattern weights (`pattern_weights`) for `partition`. The function reads and copies the first `partition->sites` elements of `pattern_weights` into `partition->pattern_weights`.
 
@@ -188,10 +188,10 @@ must be done explicitly for example with a call to [`pll_update_prob_matrices()`
 
 ```C
 void pll_update_prob_matrices(pll_partition_t * partition,
-                              int * params_indices,
-                              int * matrix_indices,
-                              double * branch_lengths,
-                              int count);
+                              const unsigned int * params_indices,
+                              const unsigned int * matrix_indices,
+                              const double * branch_lengths,
+                              unsigned int count);
 ```
 
 Computes the transition probability matrices specified by the `count` indices in `matrix_indices`, for all rate categories. A matrix with index `matrix_indices[i]` will be computed using the branch length `branch_lengths[i]`. To compute the matrix for rate category *j*, the function uses the rate matrix with index `params_indices[j]`. Matrices
@@ -232,10 +232,10 @@ double pll_compute_edge_loglikelihood(pll_partition_t * partition,
 
 ```C
 int pll_update_sumtable(pll_partition_t * partition,
-                           unsigned int parent_clv_index,
-                           unsigned int child_clv_index,
-                           const unsigned int * params_indices,
-                           double *sumtable);
+                        unsigned int parent_clv_index,
+                        unsigned int child_clv_index,
+                        const unsigned int * params_indices,
+                        double *sumtable);
 ```
 
 Updates the `sumtable` (required for computing the [[likelihood derivatives]]) at the specified branch. 
