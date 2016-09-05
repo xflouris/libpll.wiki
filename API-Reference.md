@@ -187,7 +187,7 @@ int pll_update_invariant_sites_proportion(pll_partition_t * partition,
                                           unsigned int params_index,
                                           double prop_invar);
 ```
-Updates the proportion of invariant sites for the `partition` rate matrix with with index `params_index`. Note that, this call will not implicitly update the transition probability matrices computed from the particular rate matrix, but
+Updates the proportion of invariant sites for the rate matrix of `partition` with index `params_index`. Note that, this call will not implicitly update the transition probability matrices computed from the particular rate matrix, but
 must be done explicitly for example with a call to [`pll_update_prob_matrices()`](https://github.com/xflouris/libpll/wiki/API-Reference#pll_update_prob_matrices).
 
 ##### `pll_update_prob_matrices()`
