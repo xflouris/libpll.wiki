@@ -50,7 +50,7 @@ Each time the proportion of invariant sites _p_ is updated, effective branch len
 
 If for some reason the sequences are changed during the execution, the `invariant` vector could become invalid. In such a case, the client code should explicitly update the vector by calling `pll_update_invariant_sites()`.
 
-    each time the proportion of invariant sites is updated, it is also necessary to update the probability matrices: pll_update_prob_matrices(...)
+Each time the proportion of invariant sites is updated, it is also necessary to update the probability matrices: `pll_update_prob_matrices(...)`
 
 # Models of amino acid replacement
 
