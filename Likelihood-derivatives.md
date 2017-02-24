@@ -33,7 +33,7 @@ The PLL offers 2 functions for computing the likelihood derivatives: `pll_update
 double * sumtable = pll_aligned_alloc(sizeof(double) *
                                       partition->sites *
                                       partition->rate_cats *
-                                      partition->states_padded *
+                                      partition->states_padded,
                                       partition->alignment);
 ```
 
