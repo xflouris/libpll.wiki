@@ -105,11 +105,10 @@ The function call for setting the frequencies is
 ```C
 void pll_set_frequencies(pll_partition_t * partition,
                          unsigned int params_index,
-                         unsigned int mixture_index,
                          const double * frequencies);
 ```
 
-The call sets the frequencies of substitution model with index `params_index` of partition `partition` to `frequencies`. If the model is a _mixture model_ including several sets of frequencies, `mixture_index` determines the frequencies index within the model. The elements are copied in the same order as provided.
+The call sets the frequencies of substitution model with index `params_index` of partition `partition` to `frequencies`. The elements are copied in the same order as provided.
 
 For example, if the CLVs where set using PLL maps, the frequencies should follow the same order: (`A`,`C`,`G`,`T/U`) for nucleotides, and (`A`,`R`,`N`,`D`,`C`,`E`,`Q`,`G`,`H`,`I`,`L`,`K`,`M`,`F`,`P`,`S`,`T`,`W`,`Y`,`V`) for amino acids.
 
@@ -121,8 +120,8 @@ The function call for setting the substitution parameters is
 
 ```C
 void pll_set_subst_params(pll_partition_t * partition,
-                         unsigned int params_index,
-                         const double * params);
+                          unsigned int params_index,
+                          const double * params);
 ```
 
 The call sets the substitution rates of substitution model with index `params_index` of partition `partition` to `params`. The size of `params` vector must be `s(s-1)/2`, where `s` is the number of states. 
