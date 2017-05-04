@@ -122,10 +122,9 @@ The function call for setting the substitution parameters is
 ```C
 void pll_set_subst_params(pll_partition_t * partition,
                          unsigned int params_index,
-                         unsigned int mixture_index,
                          const double * params);
 ```
 
-The call sets the substitution rates of substitution model with index `params_index` of partition `partition` to `params`. If the model is a _mixture model_ including several sets of frequencies, `mixture_index` determines the frequencies index within the model. The size of `params` vector must be `s(s-1)/2`, where `s` is the number of states. 
+The call sets the substitution rates of substitution model with index `params_index` of partition `partition` to `params`. The size of `params` vector must be `s(s-1)/2`, where `s` is the number of states. 
 
 If the CLVs where set using PLL maps, the substitution rates should follow the same order: (`A<->C`,`A<->G`,`A<->T`,`C<->G`, `C<->T`, `G<->T`) for nucleotides, and (`A<->R`,`A<->N`,`A<->D`,`A<->C`,`A<->E`, ...) for amino acids.
