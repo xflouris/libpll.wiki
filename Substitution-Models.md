@@ -83,6 +83,7 @@ where model is one of the following (in lower case):
 1. JTT-DCMut (Kosiol and Goldman, 2005)
 1. FLU (Dang et al., 2010)
 1. StmtREV (Liu et al., 2014)
+1. DEN (Kim et al., 2018)
 
 ## References
 
@@ -95,6 +96,7 @@ where model is one of the following (in lower case):
 * Dimmic, M.W., Rest, J.S., Mindell, D.P., and Goldstein, R.A. 2002. rtREV: an amino acid substitution matrix for inference of retrovirus and reverse transcriptase phylogeny. J Mol Evol 55: 65-73. 
 * Henikoff, S., and Henikoff, J.G. 1992. Amino acid substitution matrices from protein blocks. Proc Natl Acad Sci U S A 89: 10915-10919. 
 * Jones, D.T., Taylor, W.R., and Thornton, J.M. 1992. The rapid generation of mutation data matrices from protein sequences. Comp. Appl. Biosci. 8: 275-282. 
+* Kim, T. Le, Cao, C. D. and Le, V. Sy, "Building a Specific Amino Acid Substitution Model for Dengue Viruses," 2018 10th International Conference on Knowledge and Systems Engineering (KSE), Ho Chi Minh City, Vietnam, 2018, pp. 242-246.
 * Kosiol, C., and Goldman, N.2005. Different Versions of the Dayhoff Rate Matrix. Mol. Biol. Evol. 22:193-199. 
 * Le, S.Q., and Gascuel, O. 2008. An improved general amino acid replacement matrix. Mol Biol Evol 25: 1307-1320.
 * Liu, Y., Cox, C. J., Wang, W., & Goffinet, B. 2014. Mitochondrial phylogenomics of early land plants: Mitigating the effects of saturation, compositional heterogeneity, and codon-usage bias. Systematic biology, 63(6), 862-878.
